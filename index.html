@@ -485,8 +485,8 @@ var campState = { q: '', region: '전체', conds: { new: false, deal: false, gc:
 function campPass(c){
   if(campState.region !== '전체' && c.group !== campState.region) return false;
   var cd = campState.conds;
-  if(cd.new && !c.isNew) return false;
-  if(cd.deal && !c.isDeal) return false;
+  var tierOn = cd.new || cd.deal;
+  if(tierOn && !((cd.new && c.isNew) || (cd.deal && c.isDeal))) return false;
   if(cd.gc && !c.gc) return false;
   if(cd.myeong && !(c.myeong && !c.myeong.pending)) return false;
   if(campState.q){
