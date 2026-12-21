@@ -9,10 +9,11 @@
 </style>
 </head>
 <body>
-<iframe id="m" src="./index.html?v=e52f35d#home" width="390" height="844" title="캠핑각 v5 모바일 미리보기"></iframe>
+<iframe id="m" width="390" height="844" title="캠핑각 v5 모바일 미리보기"></iframe>
 <script>
-var tab = new URLSearchParams(location.search).get('tab');
-if(tab) document.getElementById('m').src = './index.html?v=e52f35d#' + tab;
+var tab = new URLSearchParams(location.search).get('tab') || 'home';
+var bust = Date.now();
+document.getElementById('m').src = './index.html?v=' + bust + '#' + tab;
 </script>
 </body>
 </html>

@@ -170,6 +170,7 @@
   .filter-label{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--muted);min-width:26px;letter-spacing:-.2px}
   .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 0;min-width:0}
   .chips::-webkit-scrollbar{display:none}
+  .chips.wrap{flex-wrap:wrap;overflow:visible;row-gap:6px}
   .chip{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:6px 13px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;font-family:inherit;line-height:1.4;letter-spacing:-.1px;transition:background .12s,border-color .12s,color .12s}
   .chip.active{border-color:var(--green-line);background:var(--green-soft);color:#22513C;font-weight:800}
   .chip.saved{border-color:#F3E0C8;background:#FFFCF8;color:#B65F12;font-weight:700}
@@ -454,7 +455,7 @@
         <div class="reco-head">
           <div>
             <h3>🍲 3초 메뉴 추천기</h3>
-            <p class="reco-sub">인원 · 화구 · 날씨만 누르면 오늘 메뉴 끝</p>
+            <p class="reco-sub">3번만 누르면 오늘 메뉴 끝</p>
           </div>
           <button class="reco-share" id="reco-share" type="button">📲 단톡방에 보내기</button>
         </div>
@@ -507,7 +508,7 @@
         <p>겨울 캠핑 인기 메뉴 10가지 · 직접 해 먹기 vs 밀키트</p>
       </div>
       <div class="filter-row" style="margin-top:0">
-        <div class="chips" id="food-filter" role="group" aria-label="음식 필터">
+        <div class="chips wrap" id="food-filter" role="group" aria-label="음식 필터">
           <button class="chip active" type="button" data-food-filter="all">전체</button>
           <button class="chip" type="button" data-food-filter="soup">전골·국물</button>
           <button class="chip" type="button" data-food-filter="grill">구이·안주</button>
@@ -580,7 +581,7 @@
       </div>
       <div class="filter-row">
         <span class="filter-label">조건</span>
-        <div class="chips" id="camp-cond" role="group" aria-label="캠핑장 조건 필터">
+        <div class="chips wrap" id="camp-cond" role="group" aria-label="캠핑장 조건 필터">
           <button class="chip cond" type="button" data-cond="new" aria-pressed="false">신규</button>
           <button class="chip cond" type="button" data-cond="deal" aria-pressed="false">할인</button>
           <button class="chip cond" type="button" data-cond="gc" aria-pressed="false">글램핑·카라반</button>
@@ -619,7 +620,7 @@
       </div>
       <div class="filter-row">
         <span class="filter-label">조건</span>
-        <div class="chips" id="noji-cond" role="group" aria-label="노지 조건 필터">
+        <div class="chips wrap" id="noji-cond" role="group" aria-label="노지 조건 필터">
           <button class="chip cond" type="button" data-cond="cook" aria-pressed="false">취사 가능</button>
           <button class="chip cond" type="button" data-cond="toilet" aria-pressed="false">화장실 있음</button>
           <button class="chip cond" type="button" data-cond="stealth" aria-pressed="false">스텔스 차박</button>
@@ -646,7 +647,7 @@
         <b>공식몰 직링크</b> 카드는 브랜드 공식몰의 실제 진행 중인 할인 정보이며 쿠팡 파트너스 링크가 아니라 수수료를 받지 않습니다. 가격·재고·행사 기간은 바뀔 수 있으니 구매 전 공식몰에서 확인하세요.
       </div>
       <div class="filter-row" style="margin-top:10px">
-        <div class="chips" id="new-filter" role="group" aria-label="장비 특가 구분 필터">
+        <div class="chips wrap" id="new-filter" role="group" aria-label="장비 특가 구분 필터">
           <button class="chip active" type="button" data-new-filter="all" aria-pressed="true">전체 (12)</button>
           <button class="chip" type="button" data-new-filter="coupang" aria-pressed="false">🛒 쿠팡 파트너스 (5)</button>
           <button class="chip" type="button" data-new-filter="official" aria-pressed="false">🏷️ 공식몰 직링크 (7)</button>
@@ -1125,15 +1126,14 @@ function foodItem(f){
   var kitAttr = (f.kit && f.kit.state !== 'none') ? '1' : '0';
   var top = '<span class="badge b-cat">' + esc(f.catLabel) + '</span>';
   if(f.rank) top += '<span class="badge b-new">TOP ' + f.rank + '</span>';
-  if(f.kit && f.kit.state === 'ok') top += '<span class="badge b-kit">밀키트 링크</span>';
   return '<li class="cc-item item has-heart food-item" data-kind="food" data-name="' + esc(f.name) + '" data-cat="' + f.cat + '" data-kit="' + kitAttr + '">'
     + '<button class="cc-main" type="button" aria-expanded="false">'
     + foodThumb(f)
     + '<span class="cc-body">'
     + '<span class="cc-top">' + top + '</span>'
     + '<span class="cc-title">' + esc(f.name) + '</span>'
-    + '<span class="cc-sub">⏱ ' + esc(f.time) + ' · ' + esc(f.level) + ' · ' + esc(shortPrice(f.price)) + '</span>'
-    + '<span class="cc-one">' + esc(f.one) + '</span>'
+    + '<span class="cc-sub">⏱ ' + esc(f.time) + ' · 난이도 ' + esc(f.level) + '</span>'
+    + '<span class="cc-price">' + esc(f.price) + '</span>'
     + '</span><span class="cc-chev">⌄</span></button>'
     + heartBtn('food', f.name)
     + '<div class="cc-detail" hidden>' + foodDetailInner(f) + '</div></li>';
