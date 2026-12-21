@@ -136,13 +136,13 @@
   .reco-list .cc-item:last-child{margin-bottom:0}
   .reco-num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
   .reco-num.top{background:var(--accent-soft);color:#C9661A}
-  .reco-reason{display:inline-block;margin-top:3px;font-size:11px;font-weight:700;color:#B65F12}
+  .reco-reason{display:inline-block;margin-top:3px;font-size:11px;font-weight:700;color:#B65F12;letter-spacing:-.1px}
 
   /* ---------- 홈 · 인기 캠핑장 / 최근 본 ---------- */
   .sec-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;padding:0 2px}
   .sec-head h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.4px}
   .sec-more{border:0;background:none;padding:0;color:var(--green);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
-  .hscroll{display:flex;gap:14px;overflow-x:auto;margin:0 -20px;padding:2px 20px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .hscroll{display:flex;gap:14px;overflow-x:auto;margin:0 -20px;padding:2px 20px 10px;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
   .hscroll::-webkit-scrollbar{display:none}
   .hc-card{flex:0 0 150px;scroll-snap-align:start;border:0;background:none;padding:0;text-align:left;cursor:pointer;font-family:inherit;display:flex;flex-direction:column}
   .hc-thumb{width:150px;height:102px;border-radius:15px;overflow:hidden;background:var(--box);display:block}
@@ -227,6 +227,9 @@
   .link.src{color:var(--green);background:var(--green-soft);border-color:transparent;font-weight:700}
   .link.buy{background:var(--accent);border-color:var(--accent)}
   .link.share-btn{background:#fff;color:var(--green);border-color:var(--green-line);font-weight:800;padding:7px 12px;font-size:12px}
+  .link.quiet{background:#fff;color:var(--green);border-color:var(--green-line);font-weight:700;padding:7px 12px;font-size:12px}
+  .detail-shop{margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .photo-src{margin:8px 0 0;font-size:10px;color:#98A39C;font-weight:600;letter-spacing:-.05px}
 
   /* ---------- 찜 하트 ---------- */
   .heart-btn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid transparent;background:#fff;color:#C2CCC5;font-size:15px;line-height:1;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;z-index:2;transition:color .12s,background .12s,transform .12s;padding:0}
@@ -372,9 +375,9 @@
     .menu-grid{grid-template-columns:repeat(4,1fr);gap:10px}
     .menu-item{font-size:12.5px;padding:10px 4px}
     .menu-item .menu-lb{white-space:normal}
-    .hscroll{margin:0 -28px;padding:2px 28px 10px}
-    .hc-card{flex:0 0 220px}
-    .hc-thumb{width:220px;height:140px}
+    .hscroll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px;overflow:visible;margin:0;padding:0;scroll-snap-type:none;scroll-padding:0}
+    .hc-card{flex:none;width:auto;min-width:0}
+    .hc-thumb{width:100%;height:auto;aspect-ratio:16/10}
   }
   @media (max-width:359px){
     .logo-sub{display:none}
@@ -424,13 +427,13 @@
             </div>
           </div>
           <ol class="rank-list">
-          <li class="rk-row"><span class="rk-num top">1</span><div class="rk-main"><div class="rk-top"><b>김치어묵 우동전골</b><span class="rk-trend">블로그·유튜브↑</span></div><div class="rk-meta">프레시지 캠핑포차 2인분 · 14,900원 · 조리 8분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="김치어묵 우동전골">레시피</button><a class="rk-tag buy" href="https://link.coupang.com/a/jDHTJiTUOG" target="_blank" rel="noopener sponsored">밀키트 보기</a></div></div></li>
-          <li class="rk-row"><span class="rk-num">2</span><div class="rk-main"><div class="rk-top"><b>부대찌개</b><span class="rk-trend">겨울 국물 대표</span></div><div class="rk-meta">밀키트 1~2인분 10,900~15,900원 · 조리 10분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="부대찌개">레시피</button><span class="rk-tag off">밀키트 준비 중</span></div></div></li>
-          <li class="rk-row"><span class="rk-num">3</span><div class="rk-main"><div class="rk-top"><b>꼬치 어묵탕</b><span class="rk-trend">5분 완성</span></div><div class="rk-meta">2~3인분 11,900원 · 조리 5~8분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="꼬치 어묵탕">레시피</button><span class="rk-tag off">밀키트 준비 중</span></div></div></li>
-          <li class="rk-row"><span class="rk-num">4</span><div class="rk-main"><div class="rk-top"><b>밀푀유나베</b><span class="rk-trend">유튜브 언급↑</span></div><div class="rk-meta">2인분 835g · 조리 15분 · 냉장</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="밀푀유나베">레시피</button><span class="rk-tag off">밀키트 준비 중</span></div></div></li>
-          <li class="rk-row"><span class="rk-num">5</span><div class="rk-main"><div class="rk-top"><b>스키야키</b><span class="rk-trend">감성 전골</span></div><div class="rk-meta">소고기 스키야키 밀키트 · 조리 15분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="스키야키">레시피</button><span class="rk-tag off">밀키트 준비 중</span></div></div></li>
-          <li class="rk-row"><span class="rk-num">6</span><div class="rk-main"><div class="rk-top"><b>삼겹살·목살 구이</b><span class="rk-trend">구이의 정석</span></div><div class="rk-meta">한돈 바베큐 세트 34,900원~ · 조리 15분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="삼겹살·목살 구이">레시피</button><span class="rk-tag off">밀키트 준비 중</span></div></div></li>
-          <li class="rk-row"><span class="rk-num">7</span><div class="rk-main"><div class="rk-top"><b>감바스</b><span class="rk-trend">불멍 야식</span></div><div class="rk-meta">새우·마늘·올리브오일 · 조리 10분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="감바스">레시피</button><span class="rk-tag off">밀키트 준비 중</span></div></div></li>
+          <li class="rk-row"><span class="rk-num top">1</span><div class="rk-main"><div class="rk-top"><b>김치어묵 우동전골</b><span class="rk-trend">블로그·유튜브↑</span></div><div class="rk-meta">프레시지 캠핑포차 2인분 · 14,900원 · 조리 8분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="김치어묵 우동전골">레시피</button><a class="rk-tag link-tag" href="https://link.coupang.com/a/jDHTJiTUOG" target="_blank" rel="noopener sponsored">밀키트 보기</a></div></div></li>
+          <li class="rk-row"><span class="rk-num">2</span><div class="rk-main"><div class="rk-top"><b>부대찌개</b><span class="rk-trend">겨울 국물 대표</span></div><div class="rk-meta">밀키트 1~2인분 10,900~15,900원 · 조리 10분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="부대찌개">레시피</button></div></div></li>
+          <li class="rk-row"><span class="rk-num">3</span><div class="rk-main"><div class="rk-top"><b>꼬치 어묵탕</b><span class="rk-trend">5분 완성</span></div><div class="rk-meta">2~3인분 11,900원 · 조리 5~8분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="꼬치 어묵탕">레시피</button></div></div></li>
+          <li class="rk-row"><span class="rk-num">4</span><div class="rk-main"><div class="rk-top"><b>밀푀유나베</b><span class="rk-trend">유튜브 언급↑</span></div><div class="rk-meta">2인분 835g · 조리 15분 · 냉장</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="밀푀유나베">레시피</button></div></div></li>
+          <li class="rk-row"><span class="rk-num">5</span><div class="rk-main"><div class="rk-top"><b>스키야키</b><span class="rk-trend">감성 전골</span></div><div class="rk-meta">소고기 스키야키 밀키트 · 조리 15분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="스키야키">레시피</button></div></div></li>
+          <li class="rk-row"><span class="rk-num">6</span><div class="rk-main"><div class="rk-top"><b>삼겹살·목살 구이</b><span class="rk-trend">구이의 정석</span></div><div class="rk-meta">한돈 바베큐 세트 34,900원~ · 조리 15분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="삼겹살·목살 구이">레시피</button></div></div></li>
+          <li class="rk-row"><span class="rk-num">7</span><div class="rk-main"><div class="rk-top"><b>감바스</b><span class="rk-trend">불멍 야식</span></div><div class="rk-meta">새우·마늘·올리브오일 · 조리 10분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="감바스">레시피</button></div></div></li>
           </ol>
         </div>
       </section>
@@ -527,7 +530,7 @@
         <button class="theme-main" type="button" aria-expanded="false">
           <span class="theme-ico" aria-hidden="true">👨‍👩‍👧</span>
           <span class="theme-body">
-            <span class="theme-top"><span class="theme-kicker">겨울 시즌 추천</span><span class="theme-badge">아이와 함께 · 제휴 준비 중</span></span>
+            <span class="theme-top"><span class="theme-kicker">겨울 시즌 추천</span><span class="theme-badge">아이와 함께</span></span>
             <span class="theme-title">아이와 캠핑 붕어빵 만들기</span>
             <span class="theme-desc">붕어빵 틀 · 반죽 믹스 · 팥/슈크림 · 미니 버너</span>
           </span>
@@ -546,7 +549,7 @@
           <p class="ing-tip">💡 중약불로 틀을 예열 → 반죽을 8부 정도 붓고 앙금을 올린 뒤 반죽을 한 번 더 덮고 3~5분 뒤집어 굽기. 틀이 뜨거우니 장갑 꼭 끼세요!</p>
           <div class="row food-actions">
             <button class="link share-btn" type="button" data-share-name="캠핑 붕어빵 세트">📲 단톡방에 보내기</button>
-            <span class="kit-off">밀키트·재료 링크 준비 중</span>
+            <span class="kit-note">틀·반죽·앙금은 마트에서 쉽게 구할 수 있어요</span>
           </div>
           <div class="cross-line">
             <button class="cross-link" type="button" data-cross="noji" data-name="양평 광탄리유원지"><span>🌲 취사 가능한 추천 노지</span> → <b>양평 광탄리유원지</b></button>
@@ -1084,19 +1087,23 @@ FOOD_INDEX[THEME_SHOP.name] = { name: THEME_SHOP.name, shop: THEME_SHOP.shop };
 function shortPrice(p){ return String(p || '').replace('예상 ', ''); }
 function kitPane(f){
   var k = f.kit || { name: '밀키트 정보 준비 중', meta: '', link: null, state: 'soon' };
-  var cta;
+  var note;
   if(k.link){
-    cta = '<a class="link buy" href="' + esc(k.link) + '" target="_blank" rel="noopener sponsored">쿠팡에서 보기</a><span class="kit-note">쿠팡 파트너스 링크예요</span>';
+    note = '<span class="kit-note">간단히 준비하고 싶을 때 고르는 방법이에요</span>';
   } else if(k.state === 'none'){
-    cta = '<span class="kit-off">밀키트 없음 · 원물로 준비</span><span class="kit-note">마트에서 바로 사는 게 더 간단해요</span>';
+    note = '<span class="kit-note">밀키트 없이 원물로 준비하는 메뉴예요</span>';
   } else {
-    cta = '<span class="kit-off">밀키트 링크 준비 중</span><span class="kit-note">쿠팡 파트너스 링크는 발급되는 대로 연결할게요</span>';
+    note = '<span class="kit-note">이 메뉴의 밀키트 정보는 준비 중이에요</span>';
   }
   return '<div class="kit-box">'
     + '<div class="kit-name">' + esc(k.name) + '</div>'
     + '<div class="kit-meta">' + esc(k.meta) + '</div>'
-    + '<div class="kit-cta">' + cta + '</div>'
+    + '<div class="kit-cta">' + note + '</div>'
     + '</div>';
+}
+function foodShopLine(f){
+  if(!f.kit || !f.kit.link) return '';
+  return '<div class="detail-shop"><a class="link quiet" href="' + esc(f.kit.link) + '" target="_blank" rel="noopener sponsored">간편하게 준비할 땐 → 밀키트 보기</a><span class="kit-note">쿠팡 파트너스 링크예요</span></div>';
 }
 function foodCrossLine(f){
   return '<div class="cross-line"><button class="cross-link" type="button" data-cross="noji" data-name="' + esc(f.noji) + '"><span>🌲 취사 가능한 추천 노지</span> → <b>' + esc(f.noji) + '</b></button></div>';
@@ -1105,7 +1112,7 @@ function foodDetailInner(f){
   return '<p class="cc-full">' + esc(f.desc) + '</p>'
     + '<div class="dual-tabs" role="tablist" aria-label="조리 방식 선택">'
     + '<button class="dual-tab active" type="button" data-dual="direct" aria-selected="true">👨‍🍳 직접 해 먹기 <span>재료</span></button>'
-    + '<button class="dual-tab" type="button" data-dual="kit" aria-selected="false">⚡ 8분 컷 <span>밀키트</span></button>'
+    + '<button class="dual-tab" type="button" data-dual="kit" aria-selected="false">간편하게 <span>밀키트</span></button>'
     + '</div>'
     + '<div class="dual-pane" data-pane="direct">'
     + '<ul class="ing-list">' + f.ing.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
@@ -1113,12 +1120,13 @@ function foodDetailInner(f){
     + '</div>'
     + '<div class="dual-pane" data-pane="kit" hidden>' + kitPane(f) + '</div>'
     + '<div class="row food-actions"><button class="link share-btn" type="button" data-share-name="' + esc(f.name) + '">📲 단톡방에 보내기</button></div>'
-    + foodCrossLine(f);
+    + foodCrossLine(f)
+    + foodShopLine(f)
+    + (f.credit ? '<p class="photo-src">사진 출처: ' + esc(f.credit) + ' 상품 이미지</p>' : '');
 }
 function foodThumb(f){
   if(f.img){
-    return '<span class="thumb-sm"><img src="images/' + esc(f.img) + '" alt="' + esc(f.name) + '" loading="lazy" decoding="async">'
-      + (f.credit ? '<span class="credit">' + esc(f.credit) + '</span>' : '') + '</span>';
+    return '<span class="thumb-sm"><img src="images/' + esc(f.img) + '" alt="' + esc(f.name) + '" loading="lazy" decoding="async"></span>';
   }
   return '<span class="thumb-sm emo" style="background:' + esc(f.bg) + '" role="img" aria-label="' + esc(f.name) + '"><span aria-hidden="true">' + f.ico + '</span></span>';
 }
@@ -1294,44 +1302,44 @@ document.getElementById('new-reset').addEventListener('click', function(){ newFi
 /* ---------- 3초 메뉴 추천기 ---------- */
 var RECO_MAP = {
   'small|burner|cold': { title: '1~2명 · 버너 1개 · 한겨울 영하', items: [
-    ['김치어묵 우동전골', '버너 하나로 8분 · 얼큰 국물'],
-    ['부대찌개', '한 냄비로 끓이는 얼큰 해장'],
-    ['꼬치 어묵탕', '5분 완성 · 준비물 최소']
+    ['김치어묵 우동전골', '버너 하나로 국물까지 끝 · 설거지 최소'],
+    ['부대찌개', '재료 한 번에 넣고 끓이기만 · 간 맞출 필요 없음'],
+    ['꼬치 어묵탕', '준비물 최소 · 무만 먼저 끓이면 국물 완성']
   ]},
   'small|burner|mild': { title: '1~2명 · 버너 1개 · 무난한 날', items: [
-    ['밀푀유나베', '담백한 채소 샤브 전골'],
-    ['스키야키', '달짝지근한 감성 전골'],
-    ['떡만둣국', '아침 해장으로 한 그릇']
+    ['밀푀유나베', '배추→깻잎→고기 순으로 냄비에 빙 둘러 담기'],
+    ['스키야키', '고기는 조금씩 익혀 먹어야 부드러워요'],
+    ['떡만둣국', '떡은 찬물에 10분 불려야 국물이 깔끔해요']
   ]},
   'small|grill|cold': { title: '1~2명 · 불멍·그릴 · 한겨울 영하', items: [
-    ['닭갈비 철판 볶음', '매콤달콤 · 불 위에서 15분'],
-    ['삼겹살·목살 구이', '불멍 옆 구이의 정석'],
-    ['감바스', '불 위에서 10분 야식']
+    ['닭갈비 철판 볶음', '양념에 미리 재워두면 속까지 간이 배어요'],
+    ['삼겹살·목살 구이', '불 센 곳은 피해 가장자리에서 천천히 굽기'],
+    ['감바스', '새우 물기는 꼭 빼고 마늘은 약불에서 노릇하게']
   ]},
   'small|grill|mild': { title: '1~2명 · 불멍·그릴 · 무난한 날', items: [
-    ['감바스', '새우·마늘 올리브오일'],
-    ['삼겹살·목살 구이', '불멍 옆 구이의 정석'],
-    ['닭갈비 철판 볶음', '철판에 볶아 매콤하게']
+    ['감바스', '팬 하나로 끝 · 바게트만 곁들이면 야식 완성'],
+    ['삼겹살·목살 구이', '굽기 20~30분 전 소금·후추만 살짝 밑간'],
+    ['닭갈비 철판 볶음', '고기를 먼저 익히고 채소·떡은 나중에']
   ]},
   'family|burner|cold': { title: '가족 3~4명 · 버너 1개 · 한겨울 영하', items: [
-    ['부대찌개', '온 가족이 둘러앉는 국물'],
-    ['김치어묵 우동전골', '아이부터 어른까지 얼큰'],
-    ['떡만둣국', '아이도 잘 먹는 담백 국물']
+    ['부대찌개', '치즈·라면 사리는 불 끄기 직전에 넣기'],
+    ['김치어묵 우동전골', '어묵은 마지막에 · 우동사리는 3분만'],
+    ['떡만둣국', '계란 지단은 따로 부쳐 고명으로 올리기']
   ]},
   'family|burner|mild': { title: '가족 3~4명 · 버너 1개 · 무난한 날', items: [
-    ['밀푀유나베', '채소 가득 담백 전골'],
-    ['스키야키', '달짝지근한 감성 전골'],
-    ['떡만둣국', '아침 해장으로 한 그릇']
+    ['밀푀유나베', '고기 색이 익을 정도로만 5분이면 충분해요'],
+    ['스키야키', '국물이 졸면 육수를 조금씩 보충하기'],
+    ['떡만둣국', '떡은 찬물에 10분 불려야 국물이 깔끔해요']
   ]},
   'family|grill|cold': { title: '가족 3~4명 · 불멍·그릴 · 한겨울 영하', items: [
-    ['삼겹살·목살 구이', '다 함께 굽는 구이의 정석'],
-    ['닭갈비 철판 볶음', '아이도 좋아하는 매콤달콤'],
-    ['군고구마·꿀호떡', '불멍 곁들여 아이 간식']
+    ['삼겹살·목살 구이', '불 센 곳은 피해 가장자리에서 천천히 굽기'],
+    ['닭갈비 철판 볶음', '철판은 센 불로 달군 뒤 고기를 먼저 익히기'],
+    ['군고구마·꿀호떡', '고구마는 호일로 감싸 불 둘레에서 15~20분']
   ]},
   'family|grill|mild': { title: '가족 3~4명 · 불멍·그릴 · 무난한 날', items: [
-    ['삼겹살·목살 구이', '다 함께 굽는 구이의 정석'],
-    ['닭갈비 철판 볶음', '아이도 좋아하는 매콤달콤'],
-    ['감바스', '어른 술안주로 딱']
+    ['삼겹살·목살 구이', '굽기 20~30분 전 소금·후추만 살짝 밑간'],
+    ['닭갈비 철판 볶음', '양념에 미리 재워두면 속까지 간이 배어요'],
+    ['감바스', '새우 물기는 꼭 빼고 마늘은 약불에서 노릇하게']
   ]}
 };
 var recoState = { who: 'small', fire: 'burner', weather: 'cold' };
@@ -1350,7 +1358,7 @@ function renderReco(){
       + '<span class="reco-num' + (i === 0 ? ' top' : '') + '">' + (i + 1) + '</span>'
       + '<span class="cc-body">'
       + '<span class="cc-title">' + esc(f.name) + '</span>'
-      + '<span class="cc-sub">⏱ ' + esc(f.time) + ' · ' + esc(shortPrice(f.price)) + '</span>'
+      + '<span class="cc-sub">⏱ ' + esc(f.time) + ' · ' + esc(f.level) + '</span>'
       + '<span class="reco-reason">' + esc(it[1]) + '</span>'
       + '</span><span class="cc-chev">⌄</span></button>'
       + heartBtn('food', f.name)
