@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>캠핑각 v5 모바일 미리보기 (임시)</title>
+<style>
+  html,body{margin:0;padding:0;background:#fff}
+  iframe{display:block;width:390px;height:844px;border:0;background:#fff}
+</style>
+</head>
+<body>
+<iframe id="m" width="390" height="844" title="캠핑각 v5 모바일 미리보기"></iframe>
+<script>
+var tab = new URLSearchParams(location.search).get('tab') || 'home';
+var bust = Date.now();
+document.getElementById('m').src = './index.html?v=' + bust + '#' + tab;
+</script>
+</body>
+</html>
