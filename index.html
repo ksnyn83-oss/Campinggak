@@ -43,7 +43,7 @@
   .logo{font-size:21px;font-weight:900;letter-spacing:-.8px;color:var(--green-deep);line-height:1.12}
   .logo-sub{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:-.1px;margin-top:2px;white-space:nowrap}
   .top-meta{margin-left:auto;font-size:11px;font-weight:700;color:var(--green);background:var(--green-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
-  nav.tabs{display:flex;gap:4px;padding:0 12px 8px;max-width:var(--maxw);margin:0 auto}
+  nav.tabs{display:none;gap:4px;padding:0 12px 8px;max-width:var(--maxw);margin:0 auto}
   .tab{flex:1;border:0;background:transparent;padding:9px 4px;display:flex;align-items:center;justify-content:center;gap:5px;
     font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;letter-spacing:-.4px;font-family:inherit;
     border-radius:12px;transition:background .15s,color .15s}
@@ -204,11 +204,12 @@
   /* 데스크톱 */
   @media (min-width:760px){
     main{padding:0 24px 8px}
+    nav.tabs{display:flex}
     .card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
     .card-grid > li{margin-bottom:0}
-    .bottom-nav{bottom:14px;max-width:520px;border:1px solid var(--line);border-radius:20px;padding:6px 8px}
-    .to-top{bottom:92px}
-    .app{padding-bottom:112px}
+    .bottom-nav{display:none}
+    .to-top{bottom:24px}
+    .app{padding-bottom:40px}
     .banner{padding:18px 20px;margin-top:18px}
     .banner h2{font-size:19px}
     .banner p{font-size:12.5px}
