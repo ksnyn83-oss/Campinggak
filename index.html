@@ -1779,5 +1779,25 @@ updateSavedUI();
   if(raw !== init) history.replaceState({ tab: init }, '', '#' + init);
 })();
 </script>
+<!-- GoatCounter 방문자 통계 (campinggak.goatcounter.com) -->
+<script data-goatcounter="https://campinggak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* 해시 탭(#home/#food/#camp/#noji/#new) 전환도 각각 집계 (pushState 전환 포함) */
+(function(){
+  var last = location.pathname + location.hash;
+  function gcTrack(){
+    var p = location.pathname + location.hash;
+    if(p === last) return;
+    last = p;
+    if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: p});
+  }
+  window.addEventListener('hashchange', gcTrack);
+  window.addEventListener('popstate', gcTrack);
+  if(window.MutationObserver){
+    var mo = new MutationObserver(gcTrack);
+    document.querySelectorAll('.tabpanel').forEach(function(el){ mo.observe(el, {attributes:true, attributeFilter:['class']}); });
+  }
+})();
+</script>
 </body>
 </html>
