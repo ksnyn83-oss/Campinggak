@@ -175,7 +175,7 @@
   /* 장비 특가 필터 칩: 모바일 1줄에 4개가 모두 들어가도록 균등 분할 */
   #new-filter{width:100%;gap:6px;padding:1px 0;overflow-x:auto}
   #new-filter .chip{flex:1 1 0;min-width:0;padding:6px 5px;text-align:center}
-  #new-filter .chip .n{font-weight:800;margin-left:2px}
+  #new-filter .chip .n{font-weight:800}
   @media (max-width:359px){#new-filter .chip{font-size:11px;padding:6px 3px}}
   .chip.active{border-color:var(--green-line);background:var(--green-soft);color:#22513C;font-weight:800}
   .chip.saved{border-color:#F3E0C8;background:#FFFCF8;color:#B65F12;font-weight:700}
@@ -674,10 +674,10 @@
       </div>
       <div class="filter-row" style="margin-top:10px">
         <div class="chips wrap" id="new-filter" role="group" aria-label="장비 특가 구분 필터">
-          <button class="chip active" type="button" data-new-filter="all" aria-pressed="true">전체<span class="n" data-new-count="all">65</span></button>
-          <button class="chip" type="button" data-new-filter="coupang" aria-pressed="false">쿠팡<span class="n" data-new-count="coupang">28</span></button>
-          <button class="chip" type="button" data-new-filter="official" aria-pressed="false">공식몰<span class="n" data-new-count="official">31</span></button>
-          <button class="chip" type="button" data-new-filter="seller" aria-pressed="false">판매처<span class="n" data-new-count="seller">6</span></button>
+          <button class="chip active" type="button" data-new-filter="all" aria-pressed="true">전체 <span class="n" data-new-count="all">65</span></button>
+          <button class="chip" type="button" data-new-filter="coupang" aria-pressed="false">쿠팡 <span class="n" data-new-count="coupang">28</span></button>
+          <button class="chip" type="button" data-new-filter="official" aria-pressed="false">공식몰 <span class="n" data-new-count="official">31</span></button>
+          <button class="chip" type="button" data-new-filter="seller" aria-pressed="false">판매처 <span class="n" data-new-count="seller">6</span></button>
         </div>
       </div>
       <div class="result-bar">
