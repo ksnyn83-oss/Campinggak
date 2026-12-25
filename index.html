@@ -531,7 +531,7 @@
   /* 모달 v6.2 */
   .modal-x{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;border:0;background:#f4f6f3;color:#5b635f;font-size:13px;cursor:pointer;font-family:inherit;z-index:2;line-height:1}
   .modal-box{position:relative;max-height:86vh;overflow-y:auto}
-  .reco-modal-box{padding:16px 14px}
+  .reco-modal-box{padding:46px 14px 16px}
   .reco-modal-box .reco-box{border:0;box-shadow:none;padding:4px 2px;background:none}
   .bundle-sub{margin:0 0 10px;font-size:11.5px;color:#8a928d;line-height:1.55}
   .bundle-select{width:100%;height:40px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font-family:inherit;font-size:13px;color:#2d3330;background:#fff;margin-bottom:8px}
@@ -2377,6 +2377,9 @@ document.addEventListener('click', function(e){
     var mid = op.getAttribute('data-modal');
     var mm = document.getElementById(mid);
     if(mm){
+      document.querySelectorAll('.modal').forEach(function(q){
+        if(q.id !== 'share-modal' && q !== mm) q.hidden = true;
+      });
       if(mid === 'bundle-modal') syncBundle();
       mm.hidden = false;
     }
