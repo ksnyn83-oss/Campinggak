@@ -1944,7 +1944,7 @@ function homeFoodCard(f){
     + '<button class="hcard-main" type="button" data-home-food="' + esc(f.name) + '">'
     + img
     + '<span class="hcard-title">' + esc(f.name) + '</span>'
-    + '<span class="hcard-meta">' + V6_CLOCK_SVG + esc(f.time) + ' · ' + esc(shortPrice(f.price)) + '</span>'
+    + '<span class="hcard-meta">' + V6_CLOCK_SVG + esc(f.time) + ' · ' + esc(shortPrice(f.price).replace(/^1인\s*/, '')) + '</span>'
     + '</button>' + v6Heart('food', f.name) + '</div>';
 }
 function homeNojiCard(s){
