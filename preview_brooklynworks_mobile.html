@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캠핑각 브루클린웍스 GIFT WEEK 모바일 미리보기(임시)</title>
+<style>html,body{margin:0;padding:0;background:#fff}#f{display:block;width:390px;height:844px;border:0}</style>
+</head>
+<body>
+<iframe id="f" width="390" height="844" title="campinggak brooklynworks gift week mobile preview" src="index.html?v=8df4228#new"></iframe>
+<script>
+var f = document.getElementById('f');
+f.addEventListener('load', function(){
+  setTimeout(function(){
+    try{
+      var w = f.contentWindow, d = f.contentDocument || w.document;
+      var ob = d.getElementById('new-official-block');
+      var hd = d.querySelector('header');
+      var off = (hd ? hd.offsetHeight : 0) + 6;
+      if(ob){
+        var top = ob.getBoundingClientRect().top + w.scrollY - off;
+        w.scrollTo(0, top);
+      }
+    }catch(e){ document.title = 'ERR ' + e.message; }
+  }, 1200);
+});
+</script>
+</body>
+</html>
