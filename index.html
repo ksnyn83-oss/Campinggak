@@ -224,6 +224,7 @@
   .b-stealth{background:#EEF3F7;color:#47647F}
   .b-cat{background:var(--green-soft);color:var(--green)}
   .b-kit{background:var(--accent-soft);color:#B65F12}
+  .b-aicut{background:#F4F6F4;color:#6E7A73}
   .tags{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 9px}
   .tag{font-size:11px;line-height:1.5;color:#22513C;background:var(--green-soft);border-radius:6px;padding:2px 7px;font-weight:700;letter-spacing:-.1px}
   .tag.gray{color:#6E7A73;background:#F4F6F4;font-weight:600}
@@ -1576,6 +1577,7 @@ function foodItem(f){
   var kitAttr = (f.kit && f.kit.state !== 'none') ? '1' : '0';
   var top = '<span class="badge b-cat">' + esc(f.catLabel) + '</span>';
   if(f.rank) top += '<span class="badge b-new">TOP ' + f.rank + '</span>';
+  if(f.credit && String(f.credit).indexOf('AI') === 0) top += '<span class="badge b-aicut">사진 AI 연출컷</span>';
   return '<li class="cc-item item has-heart food-item" data-kind="food" data-name="' + esc(f.name) + '" data-cat="' + f.cat + '" data-kit="' + kitAttr + '">'
     + '<button class="cc-main" type="button" aria-expanded="false">'
     + foodThumb(f)
