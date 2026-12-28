@@ -683,7 +683,8 @@
   .cmp-hint{margin:8px 0 0;font-size:10.5px;color:#8a928d;letter-spacing:-.2px;line-height:1.45}
   .cmp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:9px -2px 0;padding:0 2px 6px;scrollbar-width:none}
   .cmp-scroll::-webkit-scrollbar{display:none}
-  .cmp-table{display:grid;grid-template-columns:70px repeat(var(--cmp-n,2),minmax(122px,1fr));gap:1px;background:#e6eae4;border:1px solid #e6eae4;border-radius:14px}
+  .cmp-table{display:grid;grid-template-columns:70px repeat(var(--cmp-n,2),minmax(0,1fr));gap:1px;background:#e6eae4;border:1px solid #e6eae4;border-radius:14px}
+  .cmp-table.three{width:max-content;min-width:100%;grid-template-columns:70px repeat(3,126px)}
   .cmp-cell{background:#fff;padding:8px 8px;font-size:11px;line-height:1.5;letter-spacing:-.2px;color:#4b534e;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
   .cmp-lab{position:sticky;left:0;z-index:2;background:#f5f8f2;font-size:10px;font-weight:600;color:#5c6d62;letter-spacing:-.25px;display:flex;align-items:center;line-height:1.4}
   .cmp-corner{border-top-left-radius:13px;background:#edf3e7;z-index:3}
@@ -729,7 +730,7 @@
   .plan-addrow{display:flex;gap:6px;margin-top:7px}
   .plan-addrow input{flex:1;min-width:0;height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-family:inherit;font-size:12px;color:#2d3330;outline:none}
   .plan-addbtn{flex:0 0 auto;height:38px;padding:0 14px;border:1px solid var(--green-line);border-radius:10px;background:#f0f6e5;color:#2b5a07;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
-  .plan-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
+  .plan-actions{position:sticky;bottom:-16px;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px;padding:10px 0 16px;background:#fff;border-top:1px solid var(--line)}
   .plan-btn{height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#4b534e;font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:-.25px;cursor:pointer;padding:0 8px}
   .plan-btn.copy{grid-column:1 / -1;background:#3f7a0a;border-color:#3f7a0a;color:#fff;font-weight:700}
   .plan-btn.save{border-color:var(--green-line);color:#3f7a0a}
@@ -2895,6 +2896,8 @@ document.addEventListener('keydown', function(e){
     html += '</div><div class="rl-again-row"><button class="rl-go ghost" type="button" data-rl-again="1">🔄 다시 뽑기</button></div>';
     res.innerHTML = html;
     updateSavedUI();
+    var box = document.querySelector('#roulette-modal .modal-box');
+    if(box) setTimeout(function(){ try { box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' }); } catch(e){ box.scrollTop = box.scrollHeight; } }, 40);
   }
 
   /* ============================================================
@@ -2987,18 +2990,18 @@ document.addEventListener('keydown', function(e){
     { label: '주의<br>/ 단점', cell: function(it){ return txtCell(it.rows.cons, 5); } }
   ];
 
-  function cmpSelHtml(all){
+  function cmpSelHtml(all, n){
     return '<div class="cmp-selwrap">' + all.map(function(p){
       var on = cmpSel.indexOf(p.key) !== -1;
       var ico = (p.kind === 'noji') ? '🌲' : '⛺';
       return '<button class="cmp-sel' + (on ? ' on' : '') + '" type="button" data-cmp-pick="' + esc(p.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
         + '<span class="ck" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="nm">' + ico + ' ' + esc(p.name) + '</span></button>';
-    }).join('') + '</div><p class="cmp-hint">최대 3곳까지 나란히 비교 · 표는 옆으로 넘겨 보세요</p>';
+    }).join('') + '</div><p class="cmp-hint">' + ((n || 2) >= 3 ? '최대 3곳까지 나란히 비교 · 표는 옆으로 넘겨 보세요' : '두 곳을 나란히 비교하고 있어요 · 칩을 눌러 3곳까지 바꿀 수 있어요') + '</p>';
   }
 
   function cmpTableHtml(items){
     var n = items.length;
-    var html = '<div class="cmp-scroll"><div class="cmp-table" style="--cmp-n:' + n + '">';
+    var html = '<div class="cmp-scroll"><div class="cmp-table' + (n >= 3 ? ' three' : '') + '" style="--cmp-n:' + n + '">';
     html += '<div class="cmp-cell cmp-lab cmp-corner">항목</div>';
     items.forEach(function(it, i){
       html += '<div class="cmp-cell cmp-colhead' + (i === n - 1 ? ' r-tr' : '') + '">'
@@ -3052,7 +3055,7 @@ document.addEventListener('keydown', function(e){
       body.innerHTML = '<div class="cmp-empty"><b>비교할 곳이 부족해요.</b><p>찜한 곳을 2곳 이상 남겨 주세요.</p></div>';
       return;
     }
-    body.innerHTML = cmpSelHtml(all) + cmpTableHtml(items)
+    body.innerHTML = cmpSelHtml(all, items.length) + cmpTableHtml(items)
       + '<div class="cmp-foot-note">표의 항목은 캠핑각에 정리된 정보 기준이에요. 방문 전 최신 공지를 꼭 확인하세요.</div>';
   }
 
