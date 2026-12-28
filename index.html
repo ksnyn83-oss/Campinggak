@@ -2678,18 +2678,18 @@ document.addEventListener('keydown', function(e){
     else if(kind === 'camp') gotoCampItem(name);
     else if(kind === 'food') gotoFoodItem(name);
   }
-  function splitParts(txt){
-    return String(txt == null ? '' : txt).split(/[·\n]|\.\s+/).map(function(s){ return s.replace(/\.$/, '').trim(); }).filter(Boolean);
+  function splitSents(txt){
+    return String(txt == null ? '' : txt).replace(/\r/g, '').split(/\n|\.\s+/).map(function(s){ return s.replace(/\.$/, '').trim(); }).filter(Boolean);
   }
-  function pickParts(txt, re, max){
-    var parts = splitParts(txt), out = [];
+  function pickSents(txt, re, max){
+    var parts = splitSents(txt), out = [];
     for(var i = 0; i < parts.length && out.length < (max || 2); i++){ if(re.test(parts[i])) out.push(parts[i]); }
-    return out.join(' · ');
+    return out.join(' ');
   }
   function firstChecked(v){
     return String(v == null ? '' : v).split(/[,\/]/)[0].replace(/\(.*\)/, '').trim();
   }
-  function campText(c){ return [c.desc, c.note, (c.tags || []).join(' · ')].join(' · '); }
+  function campText(c){ return [c.desc, c.note, (c.tags || []).join(' / ')].join('\n'); }
 
   /* ============================================================
      1) 🎲 어디 가지? 1초 랜덤 뽑기
@@ -2910,11 +2910,13 @@ document.addEventListener('keydown', function(e){
   }
 
   function nojiWinter(s){
-    var t = [s.toilet, s.cautions, s.cooking_basis].join(' · ');
-    return pickParts(t, /동절기|겨울|계절|동파|한겨울/, 1);
+    var t = [s.toilet, s.cautions, s.cooking_basis].join('\n');
+    return pickSents(t, /동절기|겨울|계절|동파|한겨울/, 1);
   }
   function campFee(c){
-    return pickParts((c.desc || '') + ' · ' + (c.note || ''), /원/, 2);
+    var hit = pickSents((c.desc || '') + '\n' + (c.note || ''), /\d[\d,]*\s*(?:만|천)?\s*원|\d+\s*만/, 1);
+    if(!hit && /무료/.test(campText(c))) hit = '무료';
+    return hit;
   }
 
   function cmpData(p){
@@ -2923,10 +2925,10 @@ document.addEventListener('keydown', function(e){
       if(!s) return null;
       var my = s.myeong || {};
       return {
-        kind: 'noji', name: s.name, badge: '🌲 노지', meta: [s.zone, s.region].filter(Boolean).join(' · '),
+        kind: 'noji', name: s.name, badge: '🌲 노지', meta: s.zone || '',
         rows: {
           type: s.type || '',
-          region: [s.region, s.zone].filter(Boolean).join(' · '),
+          region: s.region || s.zone || '',
           fee: s.fee || '',
           winter: nojiWinter(s),
           winterSub: s.last_checked ? ('최근 확인 ' + firstChecked(s.last_checked)) : '',
@@ -2943,16 +2945,16 @@ document.addEventListener('keydown', function(e){
     var my2 = c.myeong || {};
     var parts = String(c.meta || '').split(' · ');
     return {
-      kind: 'camp', name: c.name, badge: '⛺ 캠핑장', meta: parts[0] || c.group || '',
+      kind: 'camp', name: c.name, badge: '⛺ 캠핑장', meta: c.group || parts[0] || '',
       rows: {
         type: parts.slice(1).join(' · ') || (c.tags || []).join(' · '),
         region: parts[0] || c.group || '',
         fee: campFee(c),
         winter: (c.isWinter ? '❄️ 겨울 운영 · ' : '') + (c.desc || ''),
         winterSub: '',
-        toilet: pickParts(campText(c), /화장실|샤워|욕실/, 2),
-        cooking: pickParts(campText(c), /취사|개수대|바비큐|그릴/, 2),
-        store: pickParts(campText(c), /편의점|매점|CU|GS25|마트/, 1),
+        toilet: pickSents(campText(c), /화장실|샤워|욕실/, 2),
+        cooking: pickSents(campText(c), /취사|개수대|바비큐|그릴/, 2),
+        store: pickSents(campText(c), /편의점|매점|CU|GS25|마트/, 1),
         pros: my2.pending ? [my2.note || '명당 후기 확인 중'] : (my2.points || []),
         cons: my2.caution || c.note || ''
       }
@@ -3124,7 +3126,7 @@ document.addEventListener('keydown', function(e){
     if(kind === 'noji'){
       var s = findNoji(name);
       if(!s) return null;
-      return { kind: 'noji', name: s.name, ico: '🌲', kindLabel: '무료 노지', label: [s.zone, s.region, s.fee].filter(Boolean).join(' · ') };
+      return { kind: 'noji', name: s.name, ico: '🌲', kindLabel: '노지·차박', label: [s.region, s.fee].filter(Boolean).join(' · ') };
     }
     var c = findCamp(name);
     if(!c) return null;
