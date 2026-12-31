@@ -1232,6 +1232,9 @@ header.h65{background:rgba(244,245,247,.88);border-bottom:0;backdrop-filter:satu
 .chip.cond{background:#fff}
 .chip.cond.active{background:var(--ink);color:#fff}
 #new-filter .chip{height:32px}
+#gc-cond{flex-wrap:wrap;overflow:visible;row-gap:6px;-webkit-overflow-scrolling:auto}
+.filter-row.top{align-items:flex-start;margin-top:8px}
+.filter-row.top .filter-label{padding-top:8px}
 .result-bar{margin:12px 2px 8px}
 .result-count{font-size:12px;font-weight:500;color:var(--sub)}
 .result-count b{font-weight:600;color:var(--ink)}
@@ -1643,7 +1646,7 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
         <span class="filter-label">시도</span>
         <div class="chips" id="gc-sido" role="group" aria-label="캠핑장 시도 필터"></div>
       </div>
-      <div class="filter-row">
+      <div class="filter-row top">
         <span class="filter-label">조건</span>
         <div class="chips" id="gc-cond" role="group" aria-label="캠핑장 조건 필터">
           <button class="chip" type="button" data-gc-cond="myeong" aria-pressed="false">🏆 추천 명당 <span class="cnt">54</span></button>
@@ -2056,7 +2059,7 @@ var NOJI_ALT = {"예산 화천대교":"단양생태체육공원","신진대교 �
 
 /* ================= v7.0 상수 (2027-01-01 실측) ================= */
 var NOJI_STATS = {"total":213,"curated":58,"added":155,"ok":151,"warn":46,"no":15,"unk":1,"blocked":61,"zone":{"수도권":34,"강원":44,"충청":43,"전라":32,"경상":53,"제주":7}};
-var NOJI_CITY_CHIPS = [["삼척",11],["태안",8],["강릉",8],["양평",6],["경주",6],["여수",6],["포항",6],["거제도",6],["충주",5],["화성",5],["연천",5],["당진",5],["남해",5],["홍천",4],["순천",4],["제주",4]];
+var NOJI_CITY_CHIPS = [["여수",6],["거제도",6],["태안",8],["강릉",8],["포항",6],["삼척",11],["남해",5],["당진",5],["양평",6],["순천",4],["경주",6],["충주",5],["화성",5],["연천",5],["홍천",4],["제주",4]];
 var GOCAMP_STATS = {"total":3117,"winter":2095,"pet":1139,"photo":2328,"closed":106,"sido":{"서울":14,"인천":82,"경기":760,"강원":540,"충북":237,"충남":281,"세종":7,"대전":18,"전북":120,"전남·광주":264,"대구":39,"경북":337,"경남":339,"부산":6,"울산":30,"제주":43},"sidoOrder":["서울","인천","경기","강원","충북","충남","세종","대전","전북","전남·광주","대구","경북","경남","부산","울산","제주"],"induty":{"일반야영장":2300,"자동차야영장":692,"글램핑":345,"카라반":241}};
 var NOJI_HOT = [{"name":"백야선착장","city":"여수","zone":"전라","region":"전남 여수시 화정면 백야리 백야3길","fee":"무료","status":"가능","car":"가능","tent":"확인 필요","cooking":"가능","img":"noji-yulpo-beach.jpg","credit":"Wikimedia Commons · Sergiy Galyonkin (CC BY-SA 4.0)","type":"바다 무료 노지 (차박 가능 · 텐트 확인 필요 · 취사 가능)","myeong":null},{"name":"무슬목해변","city":"여수","zone":"전라","region":"전남 여수시 돌산읍 돌산로 2876","fee":"무료","status":"가능","car":"가능","tent":"확인 필요","cooking":"불가","img":"camp-badanaeum.jpg","credit":"Wikimedia Commons · LandAndTree (CC0)","type":"바다 무료 노지 (차박 가능 · 텐트 확인 필요 · 취사 불가)","myeong":null},{"name":"덕원해수욕장","city":"거제도","zone":"경상","region":"경남 거제시 동부면 가배리","fee":"무료","status":"가능","car":"가능","tent":"가능","cooking":"가능","img":"noji-yonghwa-beach.jpg","credit":"Wikimedia Commons · Sergiy Galyonkin (CC BY-SA 4.0)","type":"바다 무료 노지 (차박 가능 · 텐트 가능 · 취사 가능)","myeong":null},{"name":"황덕도","city":"거제도","zone":"경상","region":"경남 거제시 하청면 대곡리","fee":"무료","status":"가능","car":"가능","tent":"가능","cooking":"가능","img":"noji-maengbang.jpg","credit":"Wikimedia Commons · Sergiy Galyonkin (CC BY-SA 4.0)","type":"바다 무료 노지 (차박 가능 · 텐트 가능 · 취사 가능)","myeong":null}];
 
