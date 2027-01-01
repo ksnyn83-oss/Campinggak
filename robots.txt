@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://campinggak.com/sitemap.xml
