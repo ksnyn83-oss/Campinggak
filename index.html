@@ -1046,6 +1046,7 @@ header.h65{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);bor
 .ff-steps li:first-child{border-top:0}
 .ff-steps li b{flex:0 0 17px;width:17px;height:17px;margin-top:1px;border-radius:50%;background:var(--green);color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
 .ff-sub{margin:7px 0 3px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:-.02em}
+.ff-desc{margin:7px 0 0;flex:1 1 auto;min-height:0;font-size:11.5px;line-height:1.55;color:#4A545B;letter-spacing:-.02em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical}
 .ff-ing{list-style:none;margin:0;padding:0;flex:1 1 auto;min-height:0}
 .ff-ing li{display:flex;align-items:center;gap:6px;padding:4px 0;border-top:1px dashed var(--line);font-size:12px;line-height:1.45;color:#3B4249;letter-spacing:-.02em}
 .ff-ing li:first-child{border-top:0}
@@ -1135,7 +1136,7 @@ header.h65{background:rgba(244,245,247,.88);border-bottom:0;backdrop-filter:satu
 .v7search .hresults{margin-top:8px;background:#fff;border:0;border-radius:18px;padding:6px;box-shadow:0 10px 28px rgba(17,17,17,.08)}
 
 /* ---------- 홈 · 벤토 ---------- */
-.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .tile{position:relative;display:block;width:100%;border:0;text-align:left;font-family:inherit;border-radius:var(--r7);background:var(--tile);overflow:hidden;box-shadow:0 1px 2px rgba(17,17,17,.035);color:var(--ink);cursor:pointer;padding:0}
 .tile:active{transform:scale(.992)}
 .tile.reg{grid-column:1/-1;height:114px;background:var(--ink);color:#fff;padding:13px 16px 12px}
@@ -1148,27 +1149,27 @@ header.h65{background:rgba(244,245,247,.88);border-bottom:0;backdrop-filter:satu
 .reg .rnum span{font-size:13px;font-weight:500;color:rgba(255,255,255,.62)}
 .reg .rsub{margin-top:6px;font-size:11.5px;font-weight:400;color:rgba(255,255,255,.55);letter-spacing:-.01em;position:relative;z-index:1;display:block}
 .reg .rsub b{color:rgba(255,255,255,.88);font-weight:600}
-.tile.small{height:116px;padding:13px 14px 12px}
+.tile.small{height:88px;padding:10px 14px 9px}
 .trow{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.tlab{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.tlab{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
 .tlab .dot{width:7px;height:7px;border-radius:50%;background:var(--c-go);box-shadow:0 0 0 3px rgba(0,200,83,.16)}
 .tlab .dot.a{background:var(--c-warn);box-shadow:0 0 0 3px rgba(255,149,0,.16)}
-.tcap{font-size:10px;font-weight:500;color:#9AA0A8;letter-spacing:-.01em;white-space:nowrap}
-.tnum{display:flex;align-items:baseline;gap:3px;margin-top:2px}
-.tnum b{font-size:31px;font-weight:600;letter-spacing:-.045em;line-height:1.14}
-.tnum span{font-size:12.5px;font-weight:500;color:#9AA0A8}
-.tsub{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:11px;font-weight:400;color:var(--sub);letter-spacing:-.01em;white-space:nowrap}
-.badge.g{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:999px;font-size:9.5px;font-weight:600;background:#E4F9EC;color:#00A344}
-.segbar{display:flex;gap:2px;height:6px;margin-top:6px;border-radius:999px;overflow:hidden}
+.tcap{font-size:9.5px;font-weight:500;color:#9AA0A8;letter-spacing:-.01em;white-space:nowrap}
+.tnum{display:flex;align-items:baseline;gap:3px;margin-top:1px}
+.tnum b{font-size:24px;font-weight:600;letter-spacing:-.045em;line-height:1.12}
+.tnum span{font-size:11px;font-weight:500;color:#9AA0A8}
+.tsub{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:10.5px;font-weight:400;color:var(--sub);letter-spacing:-.01em;white-space:nowrap}
+.badge.g{display:inline-flex;align-items:center;height:16px;padding:0 5px;border-radius:999px;font-size:9px;font-weight:600;background:#E4F9EC;color:#00A344}
+.segbar{display:flex;gap:2px;height:4px;margin-top:4px;border-radius:999px;overflow:hidden}
 .segbar i{display:block;border-radius:999px}
 .segbar .g{background:var(--c-go)} .segbar .a{background:var(--c-warn)} .segbar .r{background:var(--c-no)}
-.legend{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:9.5px;font-weight:600;color:#63676F;letter-spacing:-.02em;white-space:nowrap}
+.legend{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:9px;line-height:1.2;font-weight:600;color:#63676F;letter-spacing:-.02em;white-space:nowrap}
 .legend span{display:inline-flex;align-items:center;gap:3px}
 .legend i{display:block;width:5px;height:5px;border-radius:50%}
 .legend .g i{background:var(--c-go)} .legend .a i{background:var(--c-warn)} .legend .r i{background:var(--c-no)}
 
 /* ---------- 홈 · 섹션 헤더 ---------- */
-.sec,.sec65{margin-top:18px}
+.sec,.sec65{margin-top:24px}
 .sechead,.sec65-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;margin:0 0 9px}
 .sechead .left,.sec65-head .left{display:flex;align-items:center;gap:6px;min-width:0}
 .hot{display:inline-flex;align-items:center;height:19px;padding:0 6px;border-radius:6px;background:var(--ink);color:#fff;font-size:9.5px;font-weight:600;letter-spacing:.07em}
@@ -1448,8 +1449,8 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
   .bento{grid-template-columns:1fr 1fr;gap:12px}
   .bento .tile.reg{grid-column:1/-1;height:120px}
   .reg .rnum b{font-size:38px}
-  .tile.small{height:122px;padding:15px 16px 13px}
-  .sec,.sec65{margin-top:24px}
+  .tile.small{height:94px;padding:12px 16px 10px}
+  .sec,.sec65{margin-top:30px}
   .sechead h2,.sec65-head h2{font-size:19px}
   .hgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px}
   .hph{height:112px}
@@ -1479,7 +1480,7 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
 }
 @media (max-width:359px){
   .reg .rnum b{font-size:32px}
-  .tnum b{font-size:28px}
+  .tnum b{font-size:22px}
   .sechead h2,.sec65-head h2{font-size:15.5px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -1660,20 +1661,20 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
     <section class="tabpanel" id="panel-food" role="tabpanel" aria-label="캠핑음식·밀키트">
       <div class="page-head">
         <h1>캠핑음식·밀키트</h1>
-        <p>겨울 캠핑 인기 메뉴 44가지 · 3줄 레시피 + 재료 쿠팡 장보기</p>
+        <p id="food-head-sub">겨울 캠핑 인기 메뉴 238가지 · 3줄 레시피 + 재료 쿠팡 장보기</p>
       </div>
       <div class="filter-row" style="margin-top:0">
         <div class="chips wrap" id="food-filter" role="group" aria-label="음식 필터">
           <button class="chip active" type="button" data-food-filter="all">전체</button>
           <button class="chip" type="button" data-food-filter="soup">전골·국물</button>
           <button class="chip" type="button" data-food-filter="grill">구이·안주</button>
-          <button class="chip" type="button" data-food-filter="snack">계절 간식</button>
+          <button class="chip" type="button" data-food-filter="snack">간식·안주</button>
           <button class="chip" type="button" data-food-filter="kit">밀키트 있음</button>
           <button class="chip saved" type="button" data-saved-filter="food">♥ 찜한 것 (0)</button>
         </div>
       </div>
       <div class="result-bar">
-        <span class="result-count" id="food-result-count">음식 44개</span>
+        <span class="result-count" id="food-result-count">음식 238개</span>
         <button class="reset-btn" id="food-reset" type="button">필터 초기화</button>
       </div>
 
@@ -1711,6 +1712,7 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
       </section>
 
       <ul class="list card-grid" id="food-list"></ul>
+      <button class="more-btn" id="food-more" type="button" hidden>더보기</button>
     </section>
 
     <!-- ============ 캠핑장 ============ -->
@@ -1973,10 +1975,10 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
     <p class="menu-tag">캠핑, 실패 없이 즐기자.</p>
     <div class="menu-list">
       <button type="button" data-go="home">🏠 홈</button>
-      <button type="button" data-go="camp">⛺ 캠핑장 <small>3,117곳</small></button>
-      <button type="button" data-go="noji">🌲 노지·차박 <small>213곳</small></button>
-      <button type="button" data-go="food">🍲 음식·밀키트 <small>44가지</small></button>
-      <button type="button" data-go="new">🏷️ 장비 특가 <small>111건</small></button>
+      <button type="button" data-go="camp">⛺ 캠핑장</button>
+      <button type="button" data-go="noji">🌲 노지·차박</button>
+      <button type="button" data-go="food">🍲 음식·밀키트</button>
+      <button type="button" data-go="new">🏷️ 장비 특가</button>
     </div>
   </div>
 </div>
@@ -2877,9 +2879,10 @@ function foodItem(f){
   var top = '<span class="badge b-cat">' + esc(f.catLabel) + '</span>';
   if(f.rank) top += '<span class="badge b-new">TOP ' + f.rank + '</span>';
   if(f.credit && String(f.credit).indexOf('AI') === 0) top += '<span class="badge b-aicut">사진 AI 연출컷</span>';
+  var photoSrc = f.img ? (/^https?:\/\//.test(f.img) ? f.img : 'images/' + f.img) : '';
   var photo = f.img
-    ? '<img src="images/' + esc(f.img) + '" alt="' + esc(f.name) + '" loading="lazy" decoding="async">'
-    : '<span class="ff-photo emo" style="background:' + esc(f.bg) + '" role="img" aria-label="' + esc(f.name) + '"><span aria-hidden="true">' + f.ico + '</span></span>';
+    ? '<img src="' + esc(photoSrc) + '" alt="' + esc(f.name) + '" loading="lazy" decoding="async">'
+    : '<span class="ff-photo emo" style="background:' + esc(f.bg || '#F1F3EE') + '" role="img" aria-label="' + esc(f.name) + '"><span aria-hidden="true">' + (f.ico || '🍲') + '</span></span>';
   var steps = (f.steps && f.steps.length) ? f.steps : [f.one || f.desc || ''];
   var stepsHtml = steps.map(function(t, i){ return '<li><b>' + (i + 1) + '</b><span>' + esc(t) + '</span></li>'; }).join('');
   var rowsAll = ffLinkList(f);
@@ -2897,24 +2900,33 @@ function foodItem(f){
     ? '<a class="ff-shop" href="' + esc(shop) + '" target="_blank" rel="noopener sponsored">🛒 쿠팡 장보기</a>'
     : '<span class="ff-shop off">장보기 링크 준비 중</span>';
   var kitTxt = (f.kit && f.kit.link) ? '밀키트 링크 포함' : ((f.ingLinks && Object.keys(f.ingLinks).length) ? '재료 링크 ' + Object.keys(f.ingLinks).length + '개' : '재료 링크 준비 중');
+  var chips = '<span class="ffchip">⏱ <b>' + esc(f.time) + '</b></span>';
+  if(f.level) chips += '<span class="ffchip">난이도 <b>' + esc(f.level) + '</b></span>';
+  if(f.mk && f.weight) chips += '<span class="ffchip">' + esc(f.weight) + '</span>';
+  chips += '<span class="ffchip">' + esc(f.mk && f.subcat ? f.subcat : f.catLabel) + '</span>';
+  var backLabel = f.mk ? '제품 정보' : '3줄 레시피';
+  var flipLabel = f.mk ? '제품 정보 보기' : '3줄 레시피 · 재료 보기';
+  var backBody = f.mk
+    ? '<p class="ff-desc">' + esc(f.desc) + '</p>'
+    : '<div class="ff-sub">필수 재료 ' + (f.ing || []).length + '개 · 쿠팡 장보기' + ((f.ing || []).length > rowsShow.length ? ' (대표 ' + rowsShow.length + '개)' : '') + '</div>'
+      + '<ul class="ff-ing">' + ingRows + '</ul>';
   return '<li class="cc-item item has-heart food-item ffood" data-kind="food" data-name="' + esc(f.name) + '" data-cat="' + f.cat + '" data-kit="' + kitAttr + '">'
     + '<article class="ff"><div class="ff-in">'
     +   '<div class="ff-face ff-front">'
-    +     '<button class="ff-photo" type="button" aria-label="' + esc(f.name) + ' 레시피 보기">' + photo
+    +     '<button class="ff-photo" type="button" aria-label="' + esc(f.name) + ' 자세히 보기">' + photo
     +       '<span class="ff-badges">' + top + '</span>'
     +     '</button>'
     +     '<div class="ff-body">'
     +       '<span class="cc-title">' + esc(f.name) + '</span>'
-    +       '<span class="ff-chips"><span class="ffchip">⏱ <b>' + esc(f.time) + '</b></span><span class="ffchip">난이도 <b>' + esc(f.level) + '</b></span><span class="ffchip">' + esc(f.catLabel) + '</span></span>'
-    +       '<button class="ff-flip" type="button"><svg class="ic" aria-hidden="true"><use href="#i-flip"/></svg>3줄 레시피 · 재료 보기</button>'
+    +       '<span class="ff-chips">' + chips + '</span>'
+    +       '<button class="ff-flip" type="button"><svg class="ic" aria-hidden="true"><use href="#i-flip"/></svg>' + flipLabel + '</button>'
     +     '</div>'
     +     heartBtn('food', f.name)
     +   '</div>'
     +   '<div class="ff-face ff-back">'
-    +     '<div class="ff-bhead"><h3>' + esc(f.name) + '</h3><span>3줄 레시피</span></div>'
+    +     '<div class="ff-bhead"><h3>' + esc(f.name) + '</h3><span>' + backLabel + '</span></div>'
     +     '<ol class="ff-steps">' + stepsHtml + '</ol>'
-    +     '<div class="ff-sub">필수 재료 ' + (f.ing || []).length + '개 · 쿠팡 장보기' + ((f.ing || []).length > rowsShow.length ? ' (대표 ' + rowsShow.length + '개)' : '') + '</div>'
-    +     '<ul class="ff-ing">' + ingRows + '</ul>'
+    +     backBody
     +     '<div class="ff-acts">' + shopBtn + '<button class="ff-back-b" type="button">앞면 보기</button></div>'
     +     '<p class="ff-aff">' + esc(kitTxt) + ' · 이 링크는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있어요.</p>'
     +     (f.credit ? '<p class="ff-src">사진: ' + esc(f.credit) + (f.creditNote ? ' ' + esc(f.creditNote) : '') + '</p>' : '')
@@ -2924,37 +2936,15 @@ function foodItem(f){
 }
 var foodFilter = 'all';
 var foodSavedOnly = false;
-function applyFoodFilter(){
-  var list = document.getElementById('food-list');
-  var shown = 0;
-  Array.prototype.forEach.call(list.querySelectorAll('.cc-item'), function(li){
-    var cat = li.getAttribute('data-cat');
-    var kit = li.getAttribute('data-kit') === '1';
-    var name = li.getAttribute('data-name');
-    var ok = true;
-    if(foodSavedOnly) ok = isSaved('food', name);
-    else if(foodFilter === 'soup' || foodFilter === 'grill' || foodFilter === 'snack') ok = (cat === foodFilter);
-    else if(foodFilter === 'kit') ok = kit;
-    li.style.display = ok ? '' : 'none';
-    if(ok) shown++;
-  });
-  var theme = document.getElementById('theme-bungeoppang');
-  var tShow = false;
-  if(foodSavedOnly) tShow = isSaved('food', theme.getAttribute('data-name'));
-  else if(foodFilter === 'all' || foodFilter === 'snack') tShow = true;
-  theme.style.display = tShow ? '' : 'none';
-  var total = shown;
-  var allCount = FOODS.length;
-  document.getElementById('food-result-count').innerHTML = (foodSavedOnly ? '찜한 음식 <b>' : (foodFilter === 'all' ? '음식 <b>' : '음식 <b>'))
-    + total + '</b>개' + (total !== allCount ? ' / 전체 ' + allCount + '개' : '');
-  var empty = document.getElementById('food-empty');
-  if(empty){
-    empty.style.display = total === 0 ? '' : 'none';
-    if(total === 0) list.appendChild(empty);
-    else if(empty.parentNode === list) list.removeChild(empty);
-  }
-  updateSavedUI();
+var FOOD_PAGE = 30, foodLimit = FOOD_PAGE, FOOD_LOADING = null, FOOD_EXTRA_DONE = false;
+function foodKitOn(f){ return !!(f.kit && f.kit.state !== 'none'); }
+function foodPass(f){
+  if(foodSavedOnly) return isSaved('food', f.name);
+  if(foodFilter === 'soup' || foodFilter === 'grill' || foodFilter === 'snack') return f.cat === foodFilter;
+  if(foodFilter === 'kit') return foodKitOn(f);
+  return true;
 }
+function applyFoodFilter(){ renderFoods(); }
 function syncFoodChips(){
   document.querySelectorAll('#food-filter .chip[data-food-filter]').forEach(function(c){
     c.classList.toggle('active', !foodSavedOnly && c.getAttribute('data-food-filter') === foodFilter);
@@ -2964,7 +2954,7 @@ function syncFoodChips(){
 }
 function resetFood(){
   foodFilter = 'all'; foodSavedOnly = false;
-  syncFoodChips(); applyFoodFilter();
+  syncFoodChips(); renderFoods();
 }
 var FOOD_TOP = ['삼겹살·목살 구이','곱창(호르몬) 철판 구이','감자탕','훈제오리 채소말이','소곱창전골','우삼겹 숙주볶음','부대찌개','꼬치 어묵탕','김치어묵 우동전골','밀푀유나베','버터 치즈 떡볶이','순두부짬뽕'];
 function foodListOrder(){
@@ -2976,25 +2966,77 @@ function foodListOrder(){
   var rest = base.filter(function(f){ return FOOD_TOP.indexOf(f.name) === -1; });
   return top.concat(rest);
 }
-function renderFoods(){
-  document.getElementById('food-list').innerHTML = foodListOrder().map(foodItem).join('')
+function renderFoods(keepLimit){
+  if(!keepLimit) foodLimit = FOOD_PAGE;
+  var all = foodListOrder().filter(foodPass);
+  var slice = all.slice(0, foodLimit);
+  var list = document.getElementById('food-list');
+  list.innerHTML = slice.map(foodItem).join('')
     + '<li class="empty-state" id="food-empty" style="display:none"><div class="es-ico">🔎</div><strong>조건에 맞는 메뉴가 없어요</strong><p>다른 필터를 골라보거나 필터 초기화를 눌러 전체 메뉴를 다시 보세요.</p><button class="chip active" type="button" data-reset-food="1">필터 초기화</button></li>';
+  var empty = document.getElementById('food-empty');
+  if(empty) empty.style.display = all.length === 0 ? '' : 'none';
+  var theme = document.getElementById('theme-bungeoppang');
+  var tShow = foodSavedOnly ? isSaved('food', theme.getAttribute('data-name')) : (foodFilter === 'all' || foodFilter === 'snack');
+  theme.style.display = tShow ? '' : 'none';
+  var more = document.getElementById('food-more');
+  if(more){
+    if(all.length > slice.length){ more.hidden = false; more.textContent = '더보기 (' + slice.length + ' / ' + all.length + '개)'; }
+    else more.hidden = true;
+  }
+  var cnt = document.getElementById('food-result-count');
+  if(cnt) cnt.innerHTML = (foodSavedOnly ? '찜한 음식 <b>' + all.length + '</b>개' : '음식 <b>' + all.length + '</b>개' + (all.length !== FOODS.length ? ' / 전체 ' + FOODS.length + '개' : ''));
+  var hs = document.getElementById('food-head-sub');
+  if(hs) hs.textContent = '겨울 캠핑 인기 메뉴 ' + FOODS.length + '가지 · 3줄 레시피 + 재료 쿠팡 장보기';
   syncFoodChips();
-  applyFoodFilter();
+  updateSavedUI();
+}
+function refreshFoodSelects(){
+  var bs = document.getElementById('bundle-select');
+  if(bs){
+    var v = bs.value;
+    bs.innerHTML = FOODS.map(function(f){ return '<option value="' + esc(f.name) + '">' + esc(f.name) + '</option>'; }).join('')
+      + '<option value="캠핑 붕어빵 세트">캠핑 붕어빵 세트</option>';
+    if(v) bs.value = v;
+  }
+  var pf = document.getElementById('plan-food-add');
+  if(pf && pf.options.length){
+    pf.innerHTML = '<option value="">＋ 메뉴 추가 (최대 3개)</option>'
+      + FOODS.map(function(f){ return '<option value="' + esc(f.name) + '">' + esc((f.ico ? f.ico + ' ' : '') + f.name) + '</option>'; }).join('');
+  }
+}
+function ensureFoodExtra(){
+  if(FOOD_EXTRA_DONE || FOOD_LOADING) return FOOD_LOADING || Promise.resolve(FOODS);
+  FOOD_LOADING = fetch('data/mealkits_extra.json', { cache: 'force-cache' })
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(d){
+      var items = (d && d.items) || [];
+      var have = {}; FOODS.forEach(function(f){ have[f.name] = 1; });
+      var add = items.filter(function(f){ return !have[f.name]; });
+      add.forEach(function(f){ FOODS.push(f); FOOD_INDEX[f.name] = f; });
+      FOOD_EXTRA_DONE = true;
+      HOME_IDX = null;
+      refreshFoodSelects();
+      if(TAB_RENDERED.food) renderFoods(true);
+      if(window.__cgRefreshPlan) window.__cgRefreshPlan();
+      return FOODS;
+    })
+    .catch(function(){ FOOD_LOADING = null; return FOODS; });
+  return FOOD_LOADING;
 }
 document.getElementById('food-filter').addEventListener('click', function(e){
   var b = e.target.closest('.chip'); if(!b) return;
   if(b.getAttribute('data-saved-filter')){
     foodSavedOnly = !foodSavedOnly;
-    syncFoodChips(); applyFoodFilter(); return;
+    syncFoodChips(); renderFoods(); return;
   }
   var f = b.getAttribute('data-food-filter');
   if(!f) return;
   if(foodSavedOnly){ foodSavedOnly = false; }
   foodFilter = f;
-  syncFoodChips(); applyFoodFilter();
+  syncFoodChips(); renderFoods();
 });
 document.getElementById('food-reset').addEventListener('click', resetFood);
+document.getElementById('food-more').addEventListener('click', function(){ foodLimit += FOOD_PAGE; renderFoods(true); });
 document.getElementById('food-list').addEventListener('click', function(e){
   var b = e.target.closest('[data-reset-food]'); if(b) resetFood();
 });
@@ -3725,7 +3767,7 @@ function buildHomeIdx(){
   var idx = [];
   FOODS.forEach(function(f){
     idx.push({ type: 'food', kind: '음식', name: f.name, sub: f.catLabel + ' · ' + f.time + ' · ' + shortPrice(f.price),
-      hay: [f.name, f.one, f.desc, f.catLabel, f.level, f.trend || '', f.ing.join(' ')].join(' ').toLowerCase() });
+      hay: [f.name, f.one, f.desc, f.catLabel, f.level, f.trend || '', (f.ing || []).join(' ')].join(' ').toLowerCase() });
   });
   idx.push({ type: 'theme', kind: '계절 간식', name: '캠핑 붕어빵 세트', sub: '아이와 캠핑 붕어빵 만들기',
     hay: ['붕어빵', '붕어빵 세트', '계절 간식', '아이와 캠핑', '팥', '슈크림', '반죽', '미니 버너'].join(' ').toLowerCase() });
@@ -3855,15 +3897,24 @@ function gotoFoodItem(name){
   resetFood();
   setActiveTab('food', true, false);
   if(name === '캠핑 붕어빵 세트'){ openTheme(); return; }
-  var lis = document.querySelectorAll('#food-list .food-item');
-  for(var i = 0; i < lis.length; i++){
-    if(lis[i].getAttribute('data-name') === name){
-      setFoodFlip(lis[i], true);
-      addRecent('food', name);
-      setTimeout(function(el){ return function(){ el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }; }(lis[i]), 60);
-      return;
+  function findFlip(){
+    var lis = document.querySelectorAll('#food-list .food-item');
+    for(var i = 0; i < lis.length; i++){
+      if(lis[i].getAttribute('data-name') === name){
+        setFoodFlip(lis[i], true);
+        addRecent('food', name);
+        setTimeout(function(el){ return function(){ el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }; }(lis[i]), 60);
+        return true;
+      }
     }
+    return false;
   }
+  if(findFlip()) return;
+  ensureFoodExtra().then(function(){
+    var order = foodListOrder(), idx = -1;
+    for(var i = 0; i < order.length; i++){ if(order[i].name === name){ idx = i; break; } }
+    if(idx >= 0){ foodLimit = Math.max(foodLimit, idx + 1); renderFoods(true); findFlip(); }
+  });
 }
 function gotoGearItem(name){
   newFilter = 'all'; applyNewFilter();
@@ -3901,7 +3952,7 @@ function setActiveTab(name, pushHist, scrollTop){
   document.querySelectorAll('.tabpanel').forEach(function(p){
     p.classList.toggle('active', p.id === 'panel-' + name);
   });
-  if(name === 'food' && !TAB_RENDERED.food){ TAB_RENDERED.food = true; renderFoods(); }
+  if(name === 'food'){ if(!TAB_RENDERED.food){ TAB_RENDERED.food = true; renderFoods(); } ensureFoodExtra(); }
   if(name === 'camp'){ renderCamp(true); ensureGocamp(); }
   if(name === 'noji'){ renderNoji(true); ensureNojiExtra(); }
   if(name === 'new' && !TAB_RENDERED['new']){ TAB_RENDERED['new'] = true; renderGear(); renderProducts(); applyNewFilter(); }
@@ -5021,7 +5072,7 @@ document.addEventListener('click', function(e){
 /* ================= 캠핑각 v7.0 (2027-01-01) 부팅: 비동기 데이터 + 벤토 진입 ================= */
 (function(){
   ensureNojiExtra();
-  function warm(){ try { ensureGocamp(); } catch(e){} }
+  function warm(){ try { ensureGocamp(); ensureFoodExtra(); } catch(e){} }
   if('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 2500 }); else setTimeout(warm, 1200);
   document.addEventListener('click', function(e){
     var hb = e.target.closest('[data-hot-city]');
