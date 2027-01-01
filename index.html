@@ -1268,9 +1268,10 @@ header.h65{background:rgba(244,245,247,.88);border-bottom:0;backdrop-filter:satu
 .chip.cond{background:#fff}
 .chip.cond.active{background:var(--ink);color:#fff}
 #new-filter .chip{height:32px}
-#gc-cond{flex-wrap:wrap;overflow:visible;row-gap:6px;-webkit-overflow-scrolling:auto}
-.filter-row.top{align-items:flex-start;margin-top:8px}
-.filter-row.top .filter-label{padding-top:8px}
+#gc-cond{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;row-gap:0;-webkit-overflow-scrolling:touch}
+#gc-cond [data-gc-cond="photo"]{display:none}
+.filter-row.top{align-items:center;margin-top:8px}
+.filter-row.top .filter-label{padding-top:0}
 .result-bar{margin:12px 2px 8px}
 .result-count{font-size:12px;font-weight:500;color:var(--sub)}
 .result-count b{font-weight:600;color:var(--ink)}
