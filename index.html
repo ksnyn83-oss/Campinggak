@@ -855,7 +855,7 @@ header.h65{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);bor
   -webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;min-width:0;
   transform:rotateY(0deg);-webkit-transform:rotateY(0deg);transition:transform .6s cubic-bezier(.22,.8,.22,1);will-change:transform}
 .fc65-front{position:relative;cursor:pointer;z-index:2}
-.fc65-back{-webkit-transform:rotateY(-180deg);transform:rotateY(-180deg);pointer-events:none;padding:12px 14px 8px;z-index:1}
+.fc65-back{-webkit-transform:rotateY(-180deg);transform:rotateY(-180deg);pointer-events:none;position:absolute;top:0;left:0;right:0;bottom:0;padding:9px 14px 6px;z-index:1}
 .fcard65.flipped .fc65-front{pointer-events:none;-webkit-transform:rotateY(180deg);transform:rotateY(180deg);z-index:1}
 .fcard65.flipped .fc65-back{pointer-events:auto;-webkit-transform:rotateY(0deg);transform:rotateY(0deg);z-index:2}
 .fc65-photo{position:relative;height:180px;min-height:0;flex:0 0 auto;background:#1B1D1C;display:flex;align-items:stretch;overflow:hidden;border:0;padding:0;width:100%;cursor:pointer}
@@ -886,26 +886,26 @@ header.h65{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);bor
 .fc65-bhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .fc65-bhead h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.045em;line-height:1.25;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fc65-bhead span{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--green);letter-spacing:-.01em;background:var(--green-soft);padding:4px 8px;border-radius:7px;line-height:1}
-.fc65-spec{list-style:none;margin:7px 0 0;padding:0;display:flex;flex-direction:column}
-.fc65-spec li{display:flex;align-items:center;gap:8px;height:30px;border-top:1px solid var(--line);min-width:0}
+.fc65-spec{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column}
+.fc65-spec li{display:flex;align-items:center;gap:8px;height:25px;border-top:1px solid var(--line);min-width:0}
 .fc65-spec li:first-child{border-top:0}
-.fc65-spec .sic{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--green-soft);color:var(--green);display:flex;align-items:center;justify-content:center}
-.fc65-spec .sic .ic{width:14px;height:14px;stroke-width:1.85}
+.fc65-spec .sic{flex:0 0 auto;width:21px;height:21px;border-radius:7px;background:var(--green-soft);color:var(--green);display:flex;align-items:center;justify-content:center}
+.fc65-spec .sic .ic{width:12px;height:12px;stroke-width:1.85}
 .fc65-spec .sk{flex:0 0 46px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:-.02em;white-space:nowrap}
 .fc65-spec .sv{flex:0 1 auto;min-width:0;font-size:13px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fc65-spec .sn{flex:1 1 0;min-width:0;text-align:right;font-size:10.5px;font-weight:500;color:#8A9199;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fc65-bacts{margin-top:8px;display:grid;grid-template-columns:1.1fr 1fr;gap:8px}
-.fc65-bacts > *{height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;cursor:pointer;padding:0;white-space:nowrap}
+.fc65-bacts{margin-top:6px;display:grid;grid-template-columns:1.1fr 1fr;gap:8px}
+.fc65-bacts > *{height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;cursor:pointer;padding:0;white-space:nowrap}
 .fc65-bacts .ic{width:15px;height:15px;stroke-width:1.85}
 .fc65-map{background:var(--green);color:#fff;box-shadow:0 8px 16px rgba(31,110,67,.2)}
 .fc65-backbtn{background:#fff;border:1.4px solid #D4D9DE;color:#333A41;font-weight:700}
-.fc65-ci{margin-top:8px;padding-top:7px;border-top:1px solid var(--line)}
+.fc65-ci{margin-top:6px;padding-top:5px;border-top:1px solid var(--line)}
 .fc65-cihead{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .fc65-cihead b{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 .fc65-cihead .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c-go);box-shadow:0 0 0 3px rgba(22,163,74,.16)}
 .fc65-cihead span{font-size:10px;font-weight:500;color:#8A9199;white-space:nowrap;letter-spacing:-.02em}
-.fc65-cibtns{margin-top:7px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ci-btn{height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:5px;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;border:1.4px solid #D4D9DE;background:#fff;color:#333A41;cursor:pointer;padding:0;transition:background .16s,color .16s,border-color .16s}
+.fc65-cibtns{margin-top:5px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ci-btn{height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:5px;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;border:1.4px solid #D4D9DE;background:#fff;color:#333A41;cursor:pointer;padding:0;transition:background .16s,color .16s,border-color .16s}
 .ci-btn .ic{width:15px;height:15px;stroke-width:1.9}
 .ci-btn.ok{border-color:var(--green);background:var(--green-soft);color:var(--green-deep)}
 .ci-btn.ok .ic{color:var(--green)}
@@ -998,7 +998,7 @@ header.h65{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);bor
 .fc65-bacts{grid-template-columns:1fr 1fr}
 .fc65-map{background:#fff;border:1.4px solid #D4D9DE;color:#333A41;box-shadow:none;font-weight:700}
 .fc65-detail{background:var(--green);color:#fff;box-shadow:0 8px 16px rgba(31,110,67,.2);border:0}
-.fc65-backtap{margin:6px 0 1px;text-align:center;font-size:10.5px;font-weight:600;color:#9AA1A8;letter-spacing:-.02em}
+.fc65-backtap{margin:3px 0 0;text-align:center;font-size:10px;font-weight:600;color:#9AA1A8;letter-spacing:-.02em}
 /* 음식 3D 플립 카드 */
 #food-list.card-grid{gap:14px}
 .ffood{padding:0;background:transparent;border:0;border-radius:20px;overflow:visible}
