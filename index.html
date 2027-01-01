@@ -11,6 +11,11 @@
 <title>이번 주 캠핑각?</title>
 <meta name="description" content="전국 캠핑장 3,117곳 · 무료 노지·차박 213곳 · 실시간 막힘/주의 신호등 · 텐트·장비 특가 · 밀키트까지!">
 <link rel="canonical" href="https://campinggak.com/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="application-name" content="캠핑각">
 <meta name="apple-mobile-web-app-title" content="캠핑각">
@@ -546,8 +551,11 @@
   #panel-home .notes{margin:8px 0 4px;border-top:1px solid var(--line);padding-top:12px}
 
   /* 모달 v6.2 */
-  .modal-x{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;border:0;background:#f4f5f6;color:#5b635f;font-size:13px;cursor:pointer;font-family:inherit;z-index:2;line-height:1}
+  .modal-x{position:sticky;top:0;float:right;display:flex;align-items:center;justify-content:center;margin:-6px -6px -30px 8px;width:30px;height:30px;border-radius:50%;border:0;background:#f4f5f6;color:#5b635f;font-size:13px;cursor:pointer;font-family:inherit;z-index:6;line-height:1;box-shadow:0 1px 4px rgba(17,19,21,.08)}
   .modal-box{position:relative;max-height:86vh;overflow-y:auto}
+  .modal-box::after{content:"";display:block;clear:both}
+  .menu-box{max-height:75vh;overflow-y:auto}
+  .wx-box{max-height:75vh;overflow-y:auto}
   .reco-modal-box{padding:46px 14px 16px}
   .reco-modal-box .reco-box{border:0;box-shadow:none;padding:4px 2px;background:none}
   .bundle-sub{margin:0 0 10px;font-size:11.5px;color:#6e757d;line-height:1.55}
@@ -1479,6 +1487,27 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
 }
 
 </style>
+<style id="v704extra">
+.wx-pill{border:0;font-family:inherit;cursor:pointer;padding:0 11px;gap:3px}
+.wx-head h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.wx-head p{margin:3px 0 10px;font-size:11.5px;font-weight:500;color:var(--sub);line-height:1.45}
+.wx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wx-card{border:1px solid var(--line);border-radius:14px;padding:10px 11px 9px;background:var(--box);display:flex;flex-direction:column;gap:1px;min-width:0}
+.wx-card .wxc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.wx-card .wxc-name{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx-card .wxc-ico{font-size:20px;line-height:1}
+.wx-card .wxc-temp{font-size:25px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1.15}
+.wx-card .wxc-desc{font-size:11.5px;font-weight:700;color:#3F434A}
+.wx-card .wxc-wind{font-size:10.5px;font-weight:500;color:#8B958E;margin-top:1px}
+.wx-loading{padding:22px 8px;text-align:center;font-size:12.5px;color:var(--sub);grid-column:1/-1}
+.wx-err{padding:20px 8px;text-align:center;font-size:12.5px;color:var(--sub);line-height:1.6;grid-column:1/-1}
+.wx-note{margin:10px 2px 0;font-size:10.5px;font-weight:500;color:#8B958E;line-height:1.5}
+.a2hs{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);text-align:center}
+.a2hs-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;height:42px;border-radius:12px;border:1.4px solid var(--green);background:var(--green-soft);color:var(--green-deep);font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;cursor:pointer}
+.a2hs-btn:active{transform:scale(.985)}
+.a2hs-note{margin:7px 2px 0;font-size:11px;font-weight:500;color:#8B958E;line-height:1.5}
+.a2hs-note b{color:#3F434A;font-weight:700}
+</style>
 </head>
 <body>
 <svg class="sprite65" aria-hidden="true" focusable="false">
@@ -1520,7 +1549,7 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
         <span class="brand-word">캠핑각</span>
       </button>
       <div class="h65-acts">
-        <span class="live-pill" aria-hidden="true"><i></i>실시간</span>
+        <button class="live-pill wx-pill" id="wx-btn" type="button" data-modal="weather-modal" aria-haspopup="dialog" aria-label="전국 날씨 보기">🌤 날씨</button>
         <button class="hic" id="h65-saved" type="button" data-modal="compare-modal" aria-label="찜한 곳 비교" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg></button>
         <button class="hic" id="menu-btn" type="button" data-modal="menu-modal" aria-label="메뉴 열기" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
@@ -1625,18 +1654,6 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
 
       <!-- 장비 특가 링크 -->
       <button class="gearlink65" type="button" data-go="new"><svg class="ic" aria-hidden="true"><use href="#i-lantern"/></svg>장비 특가 <b id="gear-total">111</b>건 보기 <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
-
-      <div class="footnote">캠핑각 · 캠핑, 실패 없이 즐기자.<br>날씨: Apple Weather · 2027-01-01 07:15 KST 조회 기준</div>
-
-      <div class="notes">
-        <p>캠핑장 3,117곳 정보는 한국관광공사 <b>고캠핑 정보조회 서비스</b>(2027-01-01 조회) 기준이에요. 휴장·운영 상태·요금은 달라질 수 있으니 방문 전 공식 예약처에서 확인하세요.</p>
-        <p>노지·차박 213곳 중 새로 담은 155곳은 <b>노지지도 공개 정보</b>(2027-01-01 수집)예요. 사진이 없는 곳은 같은 지역·테마의 <b>참고 자료사진</b>(CC0·CC BY·공공누리 제1유형)으로 대신했고, 실제 현장과 다를 수 있어요.</p>
-        <p>인기 순위는 2025~2026 겨울 네이버 블로그·유튜브·인스타 언급을 참고한 샘플 정리예요. 판매량·검색량 순위가 아닙니다.</p>
-        <p>가격은 2026-12-22 확인 기준 온라인 판매가·예상치이며 변동될 수 있어요. 밀키트 링크가 있는 메뉴는 상세 하단에 표시돼요.</p>
-        <p>날씨는 Apple Weather 2027-01-01 07:15 KST 조회값이며 실시간으로 갱신되지 않아요. 캠핑 전 최신 날씨를 다시 확인하세요.</p>
-        <p>노지 신호등 점(차박·텐트·취사)은 공개 후기·공식 안내 기준으로 정리한 값이며, 현장 안내판이 항상 우선합니다.</p>
-        <p><b>쿠팡 파트너스 대가성 안내</b> — 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
-      </div>
     </section>
 
     <!-- ============ 캠핑음식·밀키트 ============ -->
@@ -1694,10 +1711,6 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
       </section>
 
       <ul class="list card-grid" id="food-list"></ul>
-      <div class="notes">
-        <p><b>쿠팡 파트너스 대가성 안내</b> — 캠핑음식·밀키트의 재료·밀키트 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
-        <p>음식 카드를 누르면 3D로 뒤집혀 <b>초간단 3줄 레시피 · 필수 재료 · 재료별 쿠팡 장보기</b>가 나와요. 재료 링크가 없는 항목은 &#39;미연결&#39;로 표시합니다(가짜 링크 없음).</p>
-      </div>
     </section>
 
     <!-- ============ 캠핑장 ============ -->
@@ -1752,10 +1765,6 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
         <ul class="list card-grid" id="gc-list"></ul>
         <button class="more-btn" id="gc-more" type="button" hidden>더보기</button>
       </div>
-      <div class="notes">
-        <p>전국 캠핑장 정보는 한국관광공사 <b>고캠핑 정보조회 서비스</b>에서 2027-01-01 조회한 공식 데이터예요. 휴장(운영 상태 확인 필요) 106곳은 배지로 표시했어요.</p>
-        <p>추천 명당 54곳은 캠핑각이 공개 후기·공식 안내를 읽고 정리한 큐레이션이며, 상세 카드에서 명당 포인트와 주의사항을 볼 수 있어요.</p>
-      </div>
     </section>
 
     <!-- ============ 노지 ============ -->
@@ -1803,10 +1812,6 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
       </div>
       <ul class="list card-grid" id="noji-list"></ul>
       <button class="more-btn" id="noji-more" type="button" hidden>더보기</button>
-      <div class="notes">
-        <p>노지 정보는 노지지도 공개 목록·상세와 공개 후기를 정리한 참고 정보예요. 방문 전 현장 안내판을 꼭 확인하세요.</p>
-        <p>새로 담은 155곳은 사진이 없어 같은 지역·테마의 <b>참고 자료사진</b>(CC0·CC BY·공공누리 제1유형)으로 대신했어요. 상세의 ‘사진’ 표기를 확인하세요.</p>
-      </div>
     </section>
 
     <!-- ============ 장비 특가 (공식몰 54 + 판매처 9 + 쿠팡 36 = 99) ============ -->
@@ -1875,13 +1880,7 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
       </div>
     </section>
 
-    <div class="foot">
-      캠핑각은 공개된 공공데이터·공식 공지·언론 보도·가격 비교 자료를 읽고 다시 정리한 참고 정보입니다.
-      요금·운영 일정·시설은 바뀔 수 있으니 방문 전 공식 예약처나 캠핑장에 확인하세요.<br>
-      노지 정보는 운영자 허락 없는 자동 수집 없이 공개 출처의 사실만 정리했으며, 현장 안내판이 항상 우선합니다.
-      🏆 명당 포인트는 공개된 캠퍼 후기·공식 안내에서 확인된 내용만 담았고, 확인되지 않은 곳은 ‘후기 확인 중’으로 표시했습니다.<br>
-      ♡ 찜한 것과 최근 본 항목은 로그인 없이 이 기기(브라우저)에만 저장됩니다.
-    </div>
+    <div class="foot"><b>캠핑각</b> · 현장 상황은 변동될 수 있으며, 일부 링크는 제휴 수수료를 제공받을 수 있어요.<br>© 2027 캠핑각</div>
   </main>
 </div>
 
@@ -1973,42 +1972,11 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
     <h4>캠핑각</h4>
     <p class="menu-tag">캠핑, 실패 없이 즐기자.</p>
     <div class="menu-list">
-      <button type="button" data-go="home">🏠 홈 <small>오늘의 캠핑 날씨·추천</small></button>
-      <button type="button" data-go="food">🍲 캠핑음식·밀키트 <small>44가지</small></button>
-      <button type="button" data-go="camp">⛺ 캠핑장 정보 <small>3,117곳</small></button>
+      <button type="button" data-go="home">🏠 홈</button>
+      <button type="button" data-go="camp">⛺ 캠핑장 <small>3,117곳</small></button>
       <button type="button" data-go="noji">🌲 노지·차박 <small>213곳</small></button>
+      <button type="button" data-go="food">🍲 음식·밀키트 <small>44가지</small></button>
       <button type="button" data-go="new">🏷️ 장비 특가 <small>111건</small></button>
-      <button type="button" data-modal="reco-modal">✨ 3초 메뉴 추천</button>
-      <button type="button" data-modal="bundle-modal">🧺 장보기 분담표</button>
-      <button type="button" data-modal="roulette-modal">🎲 어디 가지? 1초 랜덤 뽑기 <small>장소·메뉴·장비</small></button>
-      <button type="button" data-modal="compare-modal">⚖️ 찜한 곳 나란히 비교 <small>최대 3곳</small></button>
-      <button type="button" data-modal="plan-modal">🎒 이번 주말 캠핑 카드 <small>저장·체크리스트</small></button>
-    </div>
-    <details class="menu-rank">
-      <summary>🔥 TOP 7 겨울 캠핑 인기 음식 보기</summary>
-              <div class="rank-panel" id="rankPanel">
-                <div class="rp-head">
-                  <div>
-                    <h3>TOP 7 <span>겨울 캠핑 인기 음식</span></h3>
-                    <p class="rp-note">블로그·유튜브·인스타 시즌 언급 기준 (샘플) · 판매순위 아님</p>
-                  </div>
-                </div>
-                <ol class="rank-list">
-                <li class="rk-row"><span class="rk-num top">1</span><div class="rk-main"><div class="rk-top"><b>김치어묵 우동전골</b><span class="rk-trend">블로그·유튜브↑</span></div><div class="rk-meta">프레시지 캠핑포차 2인분 · 14,900원 · 조리 8분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="김치어묵 우동전골">레시피</button><a class="rk-tag link-tag" href="https://link.coupang.com/a/jDHTJiTUOG" target="_blank" rel="noopener sponsored">밀키트 구매하기</a></div></div></li>
-                <li class="rk-row"><span class="rk-num">2</span><div class="rk-main"><div class="rk-top"><b>부대찌개</b><span class="rk-trend">겨울 국물 대표</span></div><div class="rk-meta">밀키트 1~2인분 10,900~15,900원 · 조리 10분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="부대찌개">레시피</button></div></div></li>
-                <li class="rk-row"><span class="rk-num">3</span><div class="rk-main"><div class="rk-top"><b>꼬치 어묵탕</b><span class="rk-trend">5분 완성</span></div><div class="rk-meta">2~3인분 11,900원 · 조리 5~8분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="꼬치 어묵탕">레시피</button></div></div></li>
-                <li class="rk-row"><span class="rk-num">4</span><div class="rk-main"><div class="rk-top"><b>밀푀유나베</b><span class="rk-trend">유튜브 언급↑</span></div><div class="rk-meta">2인분 835g · 조리 15분 · 냉장</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="밀푀유나베">레시피</button></div></div></li>
-                <li class="rk-row"><span class="rk-num">5</span><div class="rk-main"><div class="rk-top"><b>스키야키</b><span class="rk-trend">감성 전골</span></div><div class="rk-meta">소고기 스키야키 밀키트 · 조리 15분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="스키야키">레시피</button></div></div></li>
-                <li class="rk-row"><span class="rk-num">6</span><div class="rk-main"><div class="rk-top"><b>삼겹살·목살 구이</b><span class="rk-trend">구이의 정석</span></div><div class="rk-meta">한돈 바베큐 세트 34,900원~ · 조리 15분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="삼겹살·목살 구이">레시피</button></div></div></li>
-                <li class="rk-row"><span class="rk-num">7</span><div class="rk-main"><div class="rk-top"><b>감바스</b><span class="rk-trend">불멍 야식</span></div><div class="rk-meta">새우·마늘·올리브오일 · 조리 10분</div><div class="rk-chips"><button class="rk-tag link-tag" type="button" data-food-jump="감바스">레시피</button></div></div></li>
-                </ol>
-              </div>
-    </details>
-    <div class="menu-info">
-      <b>업데이트 안내 · v7.0.4 (2027.01.01)</b>
-v7.0.4 — ① 홈 <b>인기 밀키트</b> 2×2 카드 4장을 전부 실사 사진으로 채웠어요. <b>부대찌개 · 꼬치 어묵탕 · 밀푀유나베</b>에 Wikimedia Commons 실사 사진(CC0·CC BY-SA)을 넣고, 기존 김치어묵 우동전골 사진의 흰 여백도 잘라 4장 모두 꽉 차게 다듬었어요. ② 음식 탭 맨 위는 <b>삼겹살·목살 구이</b>(석쇠 바비큐 실사 신규)부터 곱창 철판 구이 · 감자탕 · 훈제오리 등 구이·고기 순으로 먼저 보여요. ③ 장비 특가 맨 위에 <b>대표 고단가 텐트</b>(고스트팬텀 에어텐트 · 스노우피크 리빙쉘롱 Pro · 코베아 필드640 · 고스트 플러스 텐트)를 고정 배치하고, 품목 칩의 <b>🎒 백패킹</b>은 맨 끝으로 옮겼어요. ④ 홈 <b>지금 핫한 노지·캠핑장</b> 슬라이드 사진 높이를 180px로 줄여 더 컴팩트하게 다듬고, 노지 <b>차박·텐트·취사 신호등 칩</b>은 사진 안쪽 하단 오버레이로 올렸어요.
-v7.0.3 — 하단 탭을 <b>홈 · 캠핑장 · 노지 · 음식 · 장비</b> 순서로 바꾸고, 홈 화면을 <b>지금 핫한 노지</b>(1칸 대형 3D 플립 슬라이드) → <b>지금 핫한 캠핑장</b>(1칸 슬라이드) → <b>추천 장비 · 텐트</b> → <b>인기 밀키트</b> 4단으로 정리했어요. 캠핑장 탭 조건 칩은 1줄 가로 스크롤로 압축, <b>평창바위공원</b>은 최신 확인(2026-11-20) 기준 <b>막힘(차박·텐트·취사 불가)</b>으로 고치고 막힘·주의 62(가능 150·주의 46·막힘 16)로 맞췄으며, 음식·노지 3D 카드 <b>뒷면 글씨 좌우반전</b>도 고쳤어요. 홈 슬라이드는 <b>고창·평창·무주·강릉·정동진·호미곶</b> 겨울 설경·해돋이 라인업으로 시작하는 <b>무한 루프</b>로 넘어가고, 장비 탭에 <b>🎒 백패킹</b> 카테고리를 추가했어요.
-v7.0 — 새해 첫 대형 업데이트! ① <b>B안 모던 벤토</b> 디자인으로 전면 개편하고 상단에 <b>캠핑각 로고</b>를 넣었어요. 숫자·제목은 더 얇고 시원한 타이포(Medium~SemiBold)로 다듬었습니다. ② 캠핑장 탭에 한국관광공사 <b>고캠핑 공식 데이터 3,117곳</b>을 전량 탑재(비동기 로딩·초기 30곳 더보기)하고 시도·동계 운영·애견동반·업종(일반/자동차/글램핑/카라반)·공식 사진 필터와 시·군 검색을 넣었어요. 추천 명당 54곳은 상단에 그대로 유지! ③ 노지 탭에 <b>노지지도 신규 155곳</b>을 더해 <b>213곳</b>으로 확장하고 권역(수도권·강원·충청·전라·경상·제주)·시·군·섬 칩(여수 6·거제도 6·태안 8·강릉 8·포장 6…)과 상태(가능/주의/막힘) 필터를 넣었어요. ④ 3,117곳·213곳 리스트는 <b>초기 30곳씩 렌더링 + 더보기</b>, 검색은 150ms 디바운스, 모든 사진은 지연 로딩으로 저사양 폰에서도 버벅임을 줄였어요.
     </div>
   </div>
 </div>
@@ -2060,6 +2028,22 @@ v7.0 — 새해 첫 대형 업데이트! ① <b>B안 모던 벤토</b> 디자인
       <p>하트(♡) 누른 캠핑장·노지를 최대 3곳까지 나란히 놓고 비교해요.</p>
     </div>
     <div id="cmp-body"></div>
+    <div class="a2hs" id="a2hs">
+      <button type="button" class="a2hs-btn" id="a2hs-btn">📲 홈 화면에 캠핑각 추가</button>
+      <p class="a2hs-note" id="a2hs-note">홈 화면에 추가해 두면 앱처럼 한 번에 열 수 있어요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="weather-modal" hidden>
+  <div class="modal-box wx-box" role="dialog" aria-modal="true" aria-label="전국 캠핑 지역 날씨">
+    <button class="modal-x" type="button" data-close-modal="weather-modal" aria-label="닫기">✕</button>
+    <div class="wx-head">
+      <h3>🌤 전국 캠핑 지역 날씨</h3>
+      <p>강릉 · 평창 · 여수 · 거제 · 태안 · 제주 6곳</p>
+    </div>
+    <div class="wx-grid" id="wx-grid"><div class="wx-loading">날씨를 불러오는 중…</div></div>
+    <p class="wx-note" id="wx-note"></p>
   </div>
 </div>
 
@@ -4141,6 +4125,7 @@ document.addEventListener('click', function(e){
         if(q.id !== 'share-modal' && q !== mm) q.hidden = true;
       });
       if(mid === 'bundle-modal') syncBundle();
+      if(mid === 'weather-modal' && typeof loadWeather === 'function') loadWeather();
       mm.hidden = false;
     }
     return;
@@ -5092,6 +5077,98 @@ document.addEventListener('click', function(e){
     document.querySelectorAll('.tabpanel').forEach(function(el){ mo.observe(el, {attributes:true, attributeFilter:['class']}); });
   }
 })();
+</script>
+<script>
+/* ================= v7.0.4: 🌤 전국 캠핑 지역 날씨(Open-Meteo 실시간) · 📲 홈 화면에 추가 ================= */
+var WX_PLACES = [
+  { name: '강릉', lat: 37.7519, lon: 128.8761 },
+  { name: '평창', lat: 37.3705, lon: 128.3904 },
+  { name: '여수', lat: 34.7604, lon: 127.6622 },
+  { name: '거제', lat: 34.8806, lon: 128.6212 },
+  { name: '태안', lat: 36.7456, lon: 126.2980 },
+  { name: '제주', lat: 33.4996, lon: 126.5312 }
+];
+var wxLoaded = 0, wxBusy = false;
+function wmoInfo(code){
+  var c = Number(code);
+  if(c === 0) return ['맑음', '☀️'];
+  if(c === 1) return ['대체로 맑음', '🌤️'];
+  if(c === 2) return ['구름 조금', '⛅'];
+  if(c === 3) return ['흐림', '☁️'];
+  if(c === 45 || c === 48) return ['안개', '🌫️'];
+  if(c === 51 || c === 53 || c === 55 || c === 56 || c === 57) return ['이슬비', '🌦️'];
+  if(c === 61 || c === 63 || c === 65 || c === 66 || c === 67) return ['비', '🌧️'];
+  if(c === 71 || c === 73 || c === 75 || c === 77) return ['눈', '🌨️'];
+  if(c === 80 || c === 81 || c === 82) return ['소나기', '🌦️'];
+  if(c === 85 || c === 86) return ['소나기 눈', '🌨️'];
+  if(c >= 95) return ['천둥번개', '⛈️'];
+  return ['날씨', '🌡️'];
+}
+function loadWeather(force){
+  var grid = document.getElementById('wx-grid'), note = document.getElementById('wx-note');
+  if(!grid || wxBusy) return;
+  if(wxLoaded && !force) return;
+  wxBusy = true;
+  grid.innerHTML = '<div class="wx-loading">날씨를 불러오는 중…</div>';
+  if(note) note.textContent = '';
+  var lats = WX_PLACES.map(function(p){ return p.lat; }).join(',');
+  var lons = WX_PLACES.map(function(p){ return p.lon; }).join(',');
+  var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lats + '&longitude=' + lons
+    + '&current=temperature_2m,weather_code,wind_speed_10m&wind_speed_unit=ms&timezone=Asia%2FSeoul';
+  fetch(url).then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function(data){
+    var arr = Array.isArray(data) ? data : [data];
+    if(arr.length !== WX_PLACES.length) throw new Error('unexpected response');
+    var html = '';
+    arr.forEach(function(d, i){
+      var p = WX_PLACES[i], cur = d.current || {};
+      var info = wmoInfo(cur.weather_code);
+      var t = Number(cur.temperature_2m), w = Number(cur.wind_speed_10m);
+      if(!isFinite(t)) throw new Error('no temperature');
+      html += '<div class="wx-card"><div class="wxc-top"><span class="wxc-name">' + p.name + '</span><span class="wxc-ico" aria-hidden="true">' + info[1] + '</span></div>'
+        + '<div class="wxc-temp">' + t.toFixed(1) + '°</div>'
+        + '<div class="wxc-desc">' + info[0] + '</div>'
+        + '<div class="wxc-wind">풍속 ' + (isFinite(w) ? w.toFixed(1) : '-') + ' m/s</div></div>';
+    });
+    grid.innerHTML = html;
+    var ct = arr[0].current && arr[0].current.time ? String(arr[0].current.time).replace('T', ' ') : '';
+    if(note) note.textContent = 'Open-Meteo 실시간 조회' + (ct ? ' · ' + ct + ' KST 기준' : '') + ' · 캠핑 출발 전 최신 날씨를 다시 확인하세요.';
+    wxLoaded = 1;
+  }).catch(function(){
+    grid.innerHTML = '<div class="wx-err">날씨를 불러오지 못했어요.<br>네트워크를 확인한 뒤 다시 열어 주세요.</div>';
+    if(note) note.textContent = 'Open-Meteo 실시간 조회에 실패했어요. 잠시 후 다시 시도해 주세요.';
+  }).then(function(){ wxBusy = false; });
+}
+
+/* 📲 홈 화면에 추가 */
+var deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredInstallPrompt = e; });
+function isStandaloneApp(){
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+function addToHomeScreen(){
+  var noteEl = document.getElementById('a2hs-note');
+  if(isStandaloneApp()){
+    if(noteEl) noteEl.textContent = '이미 홈 화면에서 캠핑각을 열고 있어요.';
+    return;
+  }
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    if(deferredInstallPrompt.userChoice && deferredInstallPrompt.userChoice.then){
+      deferredInstallPrompt.userChoice.then(function(){ deferredInstallPrompt = null; });
+    }
+    return;
+  }
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  if(noteEl){
+    if(isIOS) noteEl.innerHTML = 'iPhone·iPad: 아래 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 누르면 돼요.';
+    else noteEl.innerHTML = '브라우저 메뉴(⋮) → <b>홈 화면에 추가</b>를 누르면 돼요.';
+  }
+  if(typeof showToast === 'function') showToast('안내를 따라 홈 화면에 추가해 보세요');
+}
+document.addEventListener('click', function(e){
+  if(e.target.closest && e.target.closest('#a2hs-btn')){ addToHomeScreen(); }
+});
 </script>
 </body>
 </html>
