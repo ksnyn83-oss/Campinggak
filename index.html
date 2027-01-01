@@ -1206,6 +1206,7 @@ header.h65{background:rgba(244,245,247,.88);border-bottom:0;backdrop-filter:satu
 .hotcard .hph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,16,0) 52%,rgba(8,12,16,.58) 100%)}
 .hotcard .st{top:10px;left:10px;height:24px;padding:0 9px;font-size:11.5px;font-weight:700;z-index:2}
 .hotcard h3{margin:10px 14px 0;font-size:19px;font-weight:700;letter-spacing:-.045em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hotcard h3[data-home-camp],.hotcard .hmeta[data-home-camp]{cursor:pointer}
 .hotcard .hmeta{margin:2px 14px 0;font-size:12.5px;font-weight:500;color:var(--sub);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hotcard .hstat{margin:8px 2px 0;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
 .hotcard .hstat span{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:999px;background:#fff;border:1px solid var(--line)}
@@ -1426,6 +1427,21 @@ summary{font-weight:500;color:var(--sub)}
 .menu-list button{background:var(--box);font-weight:500}
 .menu-info{background:#fff}
 .menu-info b{color:var(--ink)}
+
+/* ---------- ≡ 메뉴 드롭다운 팝오버 ---------- */
+.menu-pop{position:fixed;top:0;right:16px;z-index:95;width:196px;max-width:calc(100vw - 24px);
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 16px 38px rgba(15,30,22,.20),0 2px 8px rgba(15,30,22,.08);
+  padding:6px;transform-origin:top right;animation:menuPop .16s ease}
+.menu-pop[hidden]{display:none}
+@keyframes menuPop{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+.menu-pop-box{display:flex;flex-direction:column;gap:2px}
+.menu-pop-box button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;border-radius:10px;
+  padding:9px 10px;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left;letter-spacing:-.02em;line-height:1.25}
+.menu-pop-box button:hover,.menu-pop-box button:focus-visible{background:var(--box);outline:0}
+.menu-pop-box button:active{background:var(--green-soft)}
+.menu-pop-box button.active{background:var(--green-soft);color:var(--green-deep)}
+@media (prefers-reduced-motion:reduce){.menu-pop{animation:none}}
 .toast{background:rgba(17,17,17,.92);color:#fff;font-weight:500;border-radius:999px}
 
 /* ---------- 플로팅 알약 독 (하단 5탭) ---------- */
@@ -1552,7 +1568,7 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
       <div class="h65-acts">
         <button class="live-pill wx-pill" id="wx-btn" type="button" data-modal="weather-modal" aria-haspopup="dialog" aria-label="전국 날씨 보기">🌤 날씨</button>
         <button class="hic" id="h65-saved" type="button" data-modal="compare-modal" aria-label="찜한 곳 비교" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg></button>
-        <button class="hic" id="menu-btn" type="button" data-modal="menu-modal" aria-label="메뉴 열기" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <button class="hic" id="menu-btn" type="button" data-modal="menu-modal" aria-label="메뉴 열기" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-modal"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
     </div>
   </header>
@@ -1968,18 +1984,13 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
   </div>
 </div>
 
-<div class="modal" id="menu-modal" hidden>
-  <div class="modal-box menu-box" role="dialog" aria-modal="true" aria-label="캠핑각 메뉴">
-    <button class="modal-x" type="button" data-close-modal="menu-modal" aria-label="닫기">✕</button>
-    <h4>캠핑각</h4>
-    <p class="menu-tag">캠핑, 실패 없이 즐기자.</p>
-    <div class="menu-list">
-      <button type="button" data-go="home">🏠 홈</button>
-      <button type="button" data-go="camp">⛺ 캠핑장</button>
-      <button type="button" data-go="noji">🌲 노지·차박</button>
-      <button type="button" data-go="food">🍲 음식·밀키트</button>
-      <button type="button" data-go="new">🏷️ 장비 특가</button>
-    </div>
+<div class="menu-pop" id="menu-modal" hidden>
+  <div class="menu-pop-box" role="menu" aria-label="캠핑각 메뉴">
+    <button type="button" role="menuitem" data-go="home">🏠 홈</button>
+    <button type="button" role="menuitem" data-go="camp">⛺ 캠핑장</button>
+    <button type="button" role="menuitem" data-go="noji">🌲 노지·차박</button>
+    <button type="button" role="menuitem" data-go="food">🍲 음식·밀키트</button>
+    <button type="button" role="menuitem" data-go="new">🏷️ 장비 특가</button>
   </div>
 </div>
 
@@ -2308,8 +2319,9 @@ function byDateDesc(list, getDate){
 }
 /* ---------- 캠핑장 v7.0 : 추천 명당 54곳(큐레이션) + 전국 고캠핑 3,117곳 (비동기 · 30개 더보기) ---------- */
 var GC = null, GC_ITEMS = [], GC_LOADING = null, GC_FAILED = false, GC_PAGE = 30, gcLimit = GC_PAGE;
-var campState = { q: '', sido: '전체', gc: { myeong: false, winter: false, pet: false, photo: false, ind: '' }, cur: { myeong: false, new: false, deal: false, gc: false }, saved: false };
+var campState = { q: '', exact: '', sido: '전체', gc: { myeong: false, winter: false, pet: false, photo: false, ind: '' }, cur: { myeong: false, new: false, deal: false, gc: false }, saved: false };
 function curPass(c){
+  if(campState.exact) return c.name === campState.exact;
   if(campState.saved && !isSaved('camp', c.name)) return false;
   if(campState.sido !== '전체' && (c.sido || '') !== campState.sido) return false;
   if(campState.gc.ind) return false;
@@ -2328,6 +2340,7 @@ function curPass(c){
   return true;
 }
 function gcPass(g){
+  if(campState.exact) return g.nm === campState.exact;
   if(campState.sido !== '전체' && g.sido !== campState.sido) return false;
   var gc = campState.gc;
   if(gc.winter && !g.winter) return false;
@@ -2408,6 +2421,7 @@ function ensureGocamp(){
 function campCountText(curN, gcN, loaded, onlyCur){
   var el = document.getElementById('camp-result-count');
   if(!el) return;
+  if(campState.exact){ el.innerHTML = '캠핑장 <b>' + ((curN || 0) + (gcN || 0)) + '</b>곳'; return; }
   if(onlyCur){ el.innerHTML = '추천 명당 <b>' + curN + '</b>곳 / 전체 ' + CAMPS.length + '곳'; return; }
   if(!loaded){ el.innerHTML = '캠핑장 <b>' + GOCAMP_STATS.total.toLocaleString() + '</b>곳 불러오는 중…' + (curN ? ' · 추천 명당 ' + curN + '곳' : ''); return; }
   var t = '캠핑장 <b>' + gcN.toLocaleString() + '</b>곳';
@@ -2423,7 +2437,7 @@ function renderCamp(keepLimit){
   var gcWrap = document.getElementById('gc-block');
   var gcList = document.getElementById('gc-list');
   var gcMore = document.getElementById('gc-more');
-  var onlyCur = !!campState.gc.myeong;
+  var onlyCur = !!campState.gc.myeong || (!!campState.exact && curAll.length > 0);
   if(curAll.length){
     curWrap.hidden = false;
     curList.innerHTML = curAll.map(campItem).join('');
@@ -2449,11 +2463,14 @@ function renderCamp(keepLimit){
   } else {
     var slice = gcAll.slice(0, gcLimit);
     if(slice.length){
+      gcWrap.hidden = false;
       gcList.innerHTML = slice.map(gcItem).join('');
       if(gcAll.length > slice.length){
         gcMore.hidden = false;
         gcMore.textContent = '더보기 (' + slice.length.toLocaleString() + ' / ' + gcAll.length.toLocaleString() + '곳)';
       } else gcMore.hidden = true;
+    } else if(campState.exact){
+      gcWrap.hidden = true; gcList.innerHTML = ''; gcMore.hidden = true;
     } else {
       gcList.innerHTML = emptyState('camp', '조건에 맞는 캠핑장이 없어요', '검색어나 선택한 조건을 바꾸거나, 필터 초기화를 눌러 전체 캠핑장을 다시 보세요.');
       gcMore.hidden = true;
@@ -2490,7 +2507,7 @@ function syncCampChips(){
   if(sc){ sc.classList.toggle('active', !!campState.saved); sc.setAttribute('aria-pressed', campState.saved ? 'true' : 'false'); }
 }
 function resetCamp(){
-  campState = { q: '', sido: '전체', gc: { myeong: false, winter: false, pet: false, photo: false, ind: '' }, cur: { myeong: false, new: false, deal: false, gc: false }, saved: false };
+  campState = { q: '', exact: '', sido: '전체', gc: { myeong: false, winter: false, pet: false, photo: false, ind: '' }, cur: { myeong: false, new: false, deal: false, gc: false }, saved: false };
   var inp = document.getElementById('camp-q'); if(inp) inp.value = '';
   var clr = document.getElementById('camp-q-clear'); if(clr) clr.classList.remove('show');
   syncCampChips(); renderCamp();
@@ -2498,6 +2515,7 @@ function resetCamp(){
 document.getElementById('gc-sido').addEventListener('click', function(e){
   var b = e.target.closest('.chip'); if(!b) return;
   campState.sido = b.getAttribute('data-sido') || '전체';
+  campState.exact = '';
   syncCampChips(); renderCamp();
 });
 document.getElementById('gc-cond').addEventListener('click', function(e){
@@ -2513,26 +2531,29 @@ document.getElementById('gc-cond').addEventListener('click', function(e){
     campState.gc.ind = (campState.gc.ind === ind) ? '' : ind;
     if(campState.gc.ind) campState.gc.myeong = false;
   }
+  campState.exact = '';
   syncCampChips(); renderCamp();
 });
 document.getElementById('camp-cond').addEventListener('click', function(e){
   var b = e.target.closest('.chip'); if(!b) return;
-  if(b.getAttribute('data-saved-filter')){ campState.saved = !campState.saved; syncCampChips(); renderCamp(); return; }
+  if(b.getAttribute('data-saved-filter')){ campState.saved = !campState.saved; campState.exact = ''; syncCampChips(); renderCamp(); return; }
   var k = b.getAttribute('data-cond'); if(!k) return;
   campState.cur[k] = !campState.cur[k];
+  campState.exact = '';
   syncCampChips(); renderCamp();
 });
 var campQDeb = debounce(function(){ renderCamp(); }, 150);
 document.getElementById('camp-q').addEventListener('input', function(){
   campState.q = this.value.trim().toLowerCase();
+  campState.exact = '';
   document.getElementById('camp-q-clear').classList.toggle('show', !!this.value);
   campQDeb();
 });
 document.getElementById('camp-q').addEventListener('keydown', function(e){
-  if(e.key === 'Enter'){ e.preventDefault(); campState.q = this.value.trim().toLowerCase(); renderCamp(); this.blur(); }
+  if(e.key === 'Enter'){ e.preventDefault(); campState.q = this.value.trim().toLowerCase(); campState.exact = ''; renderCamp(); this.blur(); }
 });
 document.getElementById('camp-q-clear').addEventListener('click', function(){
-  var inp = document.getElementById('camp-q'); inp.value = ''; campState.q = ''; this.classList.remove('show'); inp.focus(); renderCamp();
+  var inp = document.getElementById('camp-q'); inp.value = ''; campState.q = ''; campState.exact = ''; this.classList.remove('show'); inp.focus(); renderCamp();
 });
 document.getElementById('camp-reset').addEventListener('click', resetCamp);
 document.getElementById('gc-more').addEventListener('click', function(){ gcLimit += GC_PAGE; renderCamp(true); });
@@ -2655,8 +2676,9 @@ function nojiItem(s){
 }
 /* ---------- 노지 v7.0 : 213곳(큐레이션 58 + 노지지도 신규 155) · 권역/시·군/상태 칩 · 30개 더보기 ---------- */
 var NOJI_PAGE = 30, nojiLimit = NOJI_PAGE, NOJI_LOADING = null;
-var nojiState = { q: '', region: '전체', city: '전체', status: '전체', conds: { cook: false, toilet: false, stealth: false, myeong: false, fresh: false }, saved: false };
+var nojiState = { q: '', exact: '', region: '전체', city: '전체', status: '전체', conds: { cook: false, toilet: false, stealth: false, myeong: false, fresh: false }, saved: false };
 function nojiPass(s){
+  if(nojiState.exact) return s.name === nojiState.exact;
   if(nojiState.saved && !isSaved('noji', s.name)) return false;
   if(nojiState.region !== '전체' && s.zone !== nojiState.region) return false;
   if(nojiState.city !== '전체' && (s.city || '') !== nojiState.city) return false;
@@ -2749,7 +2771,7 @@ function syncNojiChips(){
   if(sc){ sc.classList.toggle('active', !!nojiState.saved); sc.setAttribute('aria-pressed', nojiState.saved ? 'true' : 'false'); }
 }
 function resetNoji(){
-  nojiState = { q: '', region: '전체', city: '전체', status: '전체', conds: { cook: false, toilet: false, stealth: false, myeong: false, fresh: false }, saved: false };
+  nojiState = { q: '', exact: '', region: '전체', city: '전체', status: '전체', conds: { cook: false, toilet: false, stealth: false, myeong: false, fresh: false }, saved: false };
   var inp = document.getElementById('noji-q'); if(inp) inp.value = '';
   var clr = document.getElementById('noji-q-clear'); if(clr) clr.classList.remove('show');
   syncNojiChips(); renderNoji();
@@ -2758,37 +2780,42 @@ document.getElementById('noji-region').addEventListener('click', function(e){
   var b = e.target.closest('.chip'); if(!b) return;
   nojiState.region = b.getAttribute('data-region') || '전체';
   nojiState.city = '전체';
+  nojiState.exact = '';
   renderNojiChips(); renderNoji();
 });
 document.getElementById('noji-city').addEventListener('click', function(e){
   var b = e.target.closest('.chip'); if(!b) return;
   nojiState.city = b.getAttribute('data-city') || '전체';
   nojiState.region = '전체';
+  nojiState.exact = '';
   renderNojiChips(); renderNoji();
 });
 document.getElementById('noji-status').addEventListener('click', function(e){
   var b = e.target.closest('.chip'); if(!b) return;
   nojiState.status = b.getAttribute('data-status') || '전체';
+  nojiState.exact = '';
   syncNojiChips(); renderNoji();
 });
 document.getElementById('noji-cond').addEventListener('click', function(e){
   var b = e.target.closest('.chip'); if(!b) return;
-  if(b.getAttribute('data-saved-filter')){ nojiState.saved = !nojiState.saved; syncNojiChips(); renderNoji(); return; }
+  if(b.getAttribute('data-saved-filter')){ nojiState.saved = !nojiState.saved; nojiState.exact = ''; syncNojiChips(); renderNoji(); return; }
   var k = b.getAttribute('data-cond'); if(!k) return;
   nojiState.conds[k] = !nojiState.conds[k];
+  nojiState.exact = '';
   syncNojiChips(); renderNoji();
 });
 var nojiQDeb = debounce(function(){ renderNoji(); }, 150);
 document.getElementById('noji-q').addEventListener('input', function(){
   nojiState.q = this.value.trim().toLowerCase();
+  nojiState.exact = '';
   document.getElementById('noji-q-clear').classList.toggle('show', !!this.value);
   nojiQDeb();
 });
 document.getElementById('noji-q').addEventListener('keydown', function(e){
-  if(e.key === 'Enter'){ e.preventDefault(); nojiState.q = this.value.trim().toLowerCase(); renderNoji(); this.blur(); }
+  if(e.key === 'Enter'){ e.preventDefault(); nojiState.q = this.value.trim().toLowerCase(); nojiState.exact = ''; renderNoji(); this.blur(); }
 });
 document.getElementById('noji-q-clear').addEventListener('click', function(){
-  var inp = document.getElementById('noji-q'); inp.value = ''; nojiState.q = ''; this.classList.remove('show'); inp.focus(); renderNoji();
+  var inp = document.getElementById('noji-q'); inp.value = ''; nojiState.q = ''; nojiState.exact = ''; this.classList.remove('show'); inp.focus(); renderNoji();
 });
 document.getElementById('noji-reset').addEventListener('click', resetNoji);
 document.getElementById('noji-more').addEventListener('click', function(){ nojiLimit += NOJI_PAGE; renderNoji(true); });
@@ -3527,8 +3554,8 @@ function hotCampCard(c){
     + photo + badge
     + (chips ? '<span class="hstat ov">' + chips + '</span>' : '')
     + '</button>'
-    + '<h3>' + esc(c.name) + '</h3>'
-    + '<div class="hmeta">' + esc(rg) + (sub ? ' · ' + esc(sub) : '') + '</div>'
+    + '<h3 data-home-camp="' + esc(c.name) + '">' + esc(c.name) + '</h3>'
+    + '<div class="hmeta" data-home-camp="' + esc(c.name) + '">' + esc(rg) + (sub ? ' · ' + esc(sub) : '') + '</div>'
     + '</article>';
 }
 function hotCarouselInit(trackId, dotsId){
@@ -3862,35 +3889,40 @@ function gotoByName(selector, name){
 function gotoCampItem(name){
   resetCamp();
   setActiveTab('camp', true, false);
-  if(gotoByName('#camp-list .cc-item', name)) return;
-  var q = name.toLowerCase();
-  if(GC){
-    campState.q = q;
-    var inp0 = document.getElementById('camp-q'); if(inp0) inp0.value = name;
-    var c0 = document.getElementById('camp-q-clear'); if(c0) c0.classList.add('show');
+  campState.exact = name;
+  campState.q = name.toLowerCase();
+  var inp = document.getElementById('camp-q'); if(inp) inp.value = name;
+  var clr = document.getElementById('camp-q-clear'); if(clr) clr.classList.add('show');
+  function openExact(){
     renderCamp();
-    gotoByName('#gc-list .cc-item', name);
-    return;
+    if(gotoByName('#camp-list .cc-item', name)) return true;
+    if(gotoByName('#gc-list .cc-item', name)) return true;
+    return false;
   }
+  if(openExact()) return;
   ensureGocamp().then(function(g){
     if(!g) return;
-    campState.q = q;
-    var inp = document.getElementById('camp-q'); if(inp) inp.value = name;
-    var clr = document.getElementById('camp-q-clear'); if(clr) clr.classList.add('show');
+    if(openExact()) return;
+    campState.exact = '';
     renderCamp();
-    gotoByName('#gc-list .cc-item', name);
   });
 }
 function gotoNojiItem(name){
   resetNoji();
   setActiveTab('noji', true, false);
-  if(gotoByName('#noji-list .cc-item', name)) return;
-  ensureNojiExtra().then(function(){
-    nojiState.q = name.toLowerCase();
-    var inp = document.getElementById('noji-q'); if(inp) inp.value = name;
-    var clr = document.getElementById('noji-q-clear'); if(clr) clr.classList.add('show');
+  nojiState.exact = name;
+  nojiState.q = name.toLowerCase();
+  var inp = document.getElementById('noji-q'); if(inp) inp.value = name;
+  var clr = document.getElementById('noji-q-clear'); if(clr) clr.classList.add('show');
+  function openExact(){
     renderNoji();
-    gotoByName('#noji-list .cc-item', name);
+    return gotoByName('#noji-list .cc-item', name);
+  }
+  if(openExact()) return;
+  ensureNojiExtra().then(function(){
+    if(openExact()) return;
+    nojiState.exact = '';
+    renderNoji();
   });
 }
 function gotoFoodItem(name){
@@ -4172,12 +4204,16 @@ document.addEventListener('click', function(e){
     var mid = op.getAttribute('data-modal');
     var mm = document.getElementById(mid);
     if(mm){
+      if(mid === 'menu-modal' && !mm.hidden){ closeMenuPop(); return; }
       document.querySelectorAll('.modal').forEach(function(q){
         if(q.id !== 'share-modal' && q !== mm) q.hidden = true;
       });
+      var mp0 = document.getElementById('menu-modal');
+      if(mp0 && mid !== 'menu-modal'){ mp0.hidden = true; var mb0 = document.getElementById('menu-btn'); if(mb0) mb0.setAttribute('aria-expanded', 'false'); }
       if(mid === 'bundle-modal') syncBundle();
       if(mid === 'weather-modal' && typeof loadWeather === 'function') loadWeather();
       mm.hidden = false;
+      if(mid === 'menu-modal'){ openMenuPop(); }
     }
     return;
   }
@@ -4206,8 +4242,39 @@ document.addEventListener('click', function(e){
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape'){
     document.querySelectorAll('.modal').forEach(function(q){ q.hidden = true; });
+    closeMenuPop();
   }
 });
+/* ≡ 메뉴 드롭다운: ≡ 버튼 아래 오른쪽 정렬 · 바깥 클릭/항목 클릭/ESC 닫기 */
+function menuPopPlace(){
+  var pop = document.getElementById('menu-modal'), btn = document.getElementById('menu-btn');
+  if(!pop || !btn) return;
+  var r = btn.getBoundingClientRect();
+  pop.style.top = Math.round(r.bottom + 8) + 'px';
+  pop.style.right = Math.max(12, Math.round(window.innerWidth - r.right)) + 'px';
+}
+function openMenuPop(){
+  var pop = document.getElementById('menu-modal'), btn = document.getElementById('menu-btn');
+  if(!pop) return;
+  menuPopPlace();
+  pop.hidden = false;
+  if(btn) btn.setAttribute('aria-expanded', 'true');
+  var cur = document.querySelector('.tabpanel.active');
+  var curName = cur ? cur.id.replace('panel-', '') : '';
+  pop.querySelectorAll('[data-go]').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-go') === curName); });
+}
+function closeMenuPop(){
+  var pop = document.getElementById('menu-modal'), btn = document.getElementById('menu-btn');
+  if(pop && !pop.hidden) pop.hidden = true;
+  if(btn) btn.setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('click', function(e){
+  var pop = document.getElementById('menu-modal');
+  if(!pop || pop.hidden) return;
+  if(e.target.closest('#menu-btn')) return;
+  if(e.target.closest('#menu-modal [data-go]') || !e.target.closest('#menu-modal')){ closeMenuPop(); }
+});
+window.addEventListener('resize', function(){ var pop = document.getElementById('menu-modal'); if(pop && !pop.hidden) menuPopPlace(); });
 
 
 /* ================= 캠핑각 v6.3 (2026-12-28): 재방문 3종 — 🎲 1초 뽑기 · ⚖️ 찜 비교 · 🎒 이번 주말 캠핑 카드 ================= */
