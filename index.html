@@ -1166,6 +1166,20 @@ header.h65{background:rgba(244,245,247,.88);border-bottom:0;backdrop-filter:satu
   margin:0 calc(-1 * var(--pad65));padding:2px var(--pad65) 4px;scroll-padding-left:var(--pad65)}
 .car-track::-webkit-scrollbar{display:none}
 .car-slide{flex:0 0 89%;min-width:0;scroll-snap-align:start}
+.car-track .fcard65{flex:0 0 89%;max-width:none;scroll-snap-align:start}
+.home-gear-grid{margin-top:2px}
+.home-kit-grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:2px 0 0;padding:0}
+.home-kit-grid > li{margin:0;min-width:0}
+.kit-card-link{display:flex;flex-direction:column;gap:6px;height:100%;background:#fff;border-radius:18px;padding:10px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(17,17,17,.04);border:0}
+.kit-card-link:active{transform:scale(.985)}
+.kit-card-thumb{display:flex;align-items:center;justify-content:center;width:100%;height:78px;border-radius:14px;overflow:hidden;font-size:32px;line-height:1;background:#F4F6F4}
+.kit-card-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.kit-card-name{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.035em;color:var(--ink);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kit-card-prod{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;font-weight:500;color:var(--sub);line-height:1.4;letter-spacing:-.02em;min-height:29px}
+.kit-card-foot{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:auto}
+.kit-card-price{font-size:11.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kit-card-cta{flex:0 0 auto;display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:8px;background:#FFF7EC;border:1px solid #F0DCBF;color:#B45309;font-size:10.5px;font-weight:800;letter-spacing:-.02em}
+.home-kit-aff{margin-top:8px;text-align:center}
 .car-dots{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px}
 .car-dot{width:6px;height:6px;padding:0;border:0;border-radius:999px;background:#D5D9DE;cursor:pointer;transition:width .25s ease,background .25s ease}
 .car-dot.on{width:18px;background:var(--green)}
@@ -1535,19 +1549,20 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
         </button>
       </div>
 
-      <!-- HOT : 지금 핫한 여수·거제도 노지 (풀와이드 1장 슬라이드 캐러셀) -->
+      <!-- HOT : 지금 핫한 노지 (1칸 대형 3D 플립 슬라이드 캐러셀 · 여수·거제도·최신 확인 노지) -->
       <section class="sec" id="noji-sec">
         <div class="sechead">
-          <div class="left"><span class="hot">HOT</span><h2>지금 핫한 여수·거제도 노지</h2></div>
-          <button class="more65" type="button" data-go="noji" data-hot-city="여수">여수 6 · 거제도 6<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <div class="left"><span class="hot">HOT</span><h2>지금 핫한 노지</h2></div>
+          <button class="more65" type="button" data-go="noji">전체 보기 <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
         </div>
         <div class="carousel" data-carousel="hot-noji">
           <div class="car-track" id="home-hot-noji" aria-label="지금 핫한 노지 슬라이드"></div>
           <div class="car-dots" id="home-hot-noji-dots" role="group" aria-label="핫한 노지 카드 위치"></div>
         </div>
+        <p class="flip-legend"><i class="lg go"></i>가능 <i class="lg warn"></i>조건부 <i class="lg no"></i>불가 <i class="lg unk"></i>확인 필요 <span>· 카드를 눌러 뒤집어 보세요</span></p>
       </section>
 
-      <!-- HOT : 지금 핫한 캠핑장 (풀와이드 1장 슬라이드 캐러셀) -->
+      <!-- HOT : 지금 핫한 캠핑장 (1칸 대형 가로 슬라이드 캐러셀) -->
       <section class="sec" id="hot-camp-sec">
         <div class="sechead">
           <div class="left"><span class="hot">HOT</span><h2>지금 핫한 캠핑장</h2></div>
@@ -1559,11 +1574,30 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
         </div>
       </section>
 
+      <!-- 추천 장비 · 텐트 (고단가 텐트·장비 일반 그리드) -->
+      <section class="sec" id="hot-gear-sec">
+        <div class="sechead">
+          <div class="left"><span class="hot">추천</span><h2>추천 장비 · 텐트</h2></div>
+          <button class="more65" type="button" data-go="new">전체 보기 <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        </div>
+        <ul class="list card-grid home-gear-grid" id="home-gear"></ul>
+      </section>
+
+      <!-- 인기 밀키트 (쿠팡 링크 연결 · 2×2 컴팩트 카드) -->
+      <section class="sec" id="home-food-sec">
+        <div class="sechead">
+          <div class="left"><h2>인기 밀키트</h2></div>
+          <button class="more65" type="button" data-go="food">전체 보기 <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        </div>
+        <ul class="home-kit-grid" id="home-kits"></ul>
+        <p class="aff-inline home-kit-aff">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있어요.</p>
+      </section>
+
       <!-- 오늘 날씨 티커 (슬림 1줄) -->
       <div class="tile wxline">
         <button class="wx-rot" id="wx-rot" type="button" aria-label="오늘 캠핑 날씨"></button>
         <i aria-hidden="true"></i>
-        <button class="st-d" id="strip-check" type="button" aria-label="방금 확인된 노지 현황으로 이동"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><b>오늘 제보 확인</b></button>
+        <button class="st-d" id="strip-check" type="button" aria-label="지금 핫한 노지로 이동"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><b>오늘 제보 확인</b></button>
       </div>
 
       <!-- 빠른 기능 -->
@@ -1574,43 +1608,6 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
         <button type="button" data-modal="compare-modal"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg>찜 비교</button>
         <button type="button" data-modal="plan-modal"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>주말 캠핑 카드</button>
       </nav>
-
-      <!-- 방금 확인된 노지 현황 · 차박·텐트·취사 3칩 신호등 + 3D 플립 -->
-      <section class="sec">
-        <div class="sechead">
-          <div class="left"><h2>방금 확인된 노지 현황</h2></div>
-          <button class="more65" type="button" data-go="noji">전체 보기 <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
-        </div>
-        <div class="flip-row65" id="home-noji"></div>
-        <p class="flip-legend"><i class="lg go"></i>가능 <i class="lg warn"></i>조건부 <i class="lg no"></i>불가 <i class="lg unk"></i>확인 필요 <span>· 카드를 눌러 뒤집어 보세요</span></p>
-      </section>
-
-      <!-- 추천 명당 캠핑장 -->
-      <section class="sec">
-        <div class="sechead">
-          <div class="left"><h2>추천 명당 캠핑장</h2></div>
-          <button class="more65" type="button" data-go="camp">전체 보기 <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
-        </div>
-        <div class="home-cards65" id="home-camps"></div>
-      </section>
-
-      <!-- 음식 3D 플립 미리보기 -->
-      <section class="sec">
-        <div class="sechead">
-          <div class="left"><h2>음식 3D 플립 미리보기</h2></div>
-          <button class="hintpill" type="button" data-go="food"><svg class="ic" aria-hidden="true"><use href="#i-flip"/></svg>탭해서 뒤집기</button>
-        </div>
-        <ul class="list v7flip" id="home-food-flip"></ul>
-      </section>
-
-      <!-- 지금 인기 캠핑음식 -->
-      <section class="sec">
-        <div class="sechead">
-          <div class="left"><h2>지금 인기 캠핑음식</h2></div>
-          <button class="more65" type="button" data-go="food">전체 보기 <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
-        </div>
-        <div class="home-cards65" id="home-foods"></div>
-      </section>
 
       <!-- 장비 특가 링크 -->
       <button class="gearlink65" type="button" data-go="new"><svg class="ic" aria-hidden="true"><use href="#i-lantern"/></svg>장비 특가 <b id="gear-total">111</b>건 보기 <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
@@ -1991,7 +1988,7 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
     </details>
     <div class="menu-info">
       <b>업데이트 안내 · v7.0.3 (2027.01.01)</b>
-v7.0.3 — 하단 탭을 <b>홈 · 캠핑장 · 노지 · 음식 · 장비</b> 순서로 바꾸고, 홈 화면도 <b>캠핑장·노지 섹션을 음식보다 위</b>로 올렸어요. <b>지금 핫한 노지 · 지금 핫한 캠핑장</b>은 한 장씩 옆으로 넘어가는 <b>풀와이드 슬라이드</b>(자동 넘김·터치 일시정지·도트)로 바꿨어요. <b>평창바위공원</b>은 최신 확인(2026-11-20) 기준 <b>막힘(차박·텐트·취사 불가)</b>으로 고치고 막힘·주의 카운트를 실제 데이터에 맞췄으며, 음식·노지 3D 카드 <b>뒷면 글씨 좌우반전</b>도 고쳤어요.
+v7.0.3 — 하단 탭을 <b>홈 · 캠핑장 · 노지 · 음식 · 장비</b> 순서로 바꾸고, 홈 화면을 <b>지금 핫한 노지</b>(1칸 대형 3D 플립 슬라이드) → <b>지금 핫한 캠핑장</b>(1칸 슬라이드) → <b>추천 장비 · 텐트</b> → <b>인기 밀키트</b> 4단으로 정리했어요. 캠핑장 탭 조건 칩은 1줄 가로 스크롤로 압축, <b>평창바위공원</b>은 최신 확인(2026-11-20) 기준 <b>막힘(차박·텐트·취사 불가)</b>으로 고치고 막힘·주의 62(가능 150·주의 46·막힘 16)로 맞췄으며, 음식·노지 3D 카드 <b>뒷면 글씨 좌우반전</b>도 고쳤어요.
 v7.0 — 새해 첫 대형 업데이트! ① <b>B안 모던 벤토</b> 디자인으로 전면 개편하고 상단에 <b>캠핑각 로고</b>를 넣었어요. 숫자·제목은 더 얇고 시원한 타이포(Medium~SemiBold)로 다듬었습니다. ② 캠핑장 탭에 한국관광공사 <b>고캠핑 공식 데이터 3,117곳</b>을 전량 탑재(비동기 로딩·초기 30곳 더보기)하고 시도·동계 운영·애견동반·업종(일반/자동차/글램핑/카라반)·공식 사진 필터와 시·군 검색을 넣었어요. 추천 명당 54곳은 상단에 그대로 유지! ③ 노지 탭에 <b>노지지도 신규 155곳</b>을 더해 <b>213곳</b>으로 확장하고 권역(수도권·강원·충청·전라·경상·제주)·시·군·섬 칩(여수 6·거제도 6·태안 8·강릉 8·포장 6…)과 상태(가능/주의/막힘) 필터를 넣었어요. ④ 3,117곳·213곳 리스트는 <b>초기 30곳씩 렌더링 + 더보기</b>, 검색은 150ms 디바운스, 모든 사진은 지연 로딩으로 저사양 폰에서도 버벅임을 줄였어요.
     </div>
   </div>
@@ -3519,6 +3516,7 @@ function hotCarouselInit(trackId, dotsId){
   if(n > 1){
     track.__carTimer = setInterval(function(){
       if(paused || document.hidden) return;
+      if(track.querySelector('.flipped')) return;
       var next = nearest() + 1;
       if(next >= n) next = 0;
       go(next, true);
@@ -3527,16 +3525,20 @@ function hotCarouselInit(trackId, dotsId){
 }
 function renderHomeHot(){
   var el = document.getElementById('home-hot-noji'); if(!el) return;
-  var src = null;
+  var list = [];
   if(NOJI.length > 58){
-    var ys = NOJI.filter(function(s){ return s.city === '여수' && nojiStatus(s).t === '가능' && s.img; }).slice(0, 3);
-    var gj = NOJI.filter(function(s){ return s.city === '거제도' && nojiStatus(s).t === '가능' && s.img; }).slice(0, 3);
-    var mix = [], mx = Math.max(ys.length, gj.length);
-    for(var k = 0; k < mx; k++){ if(ys[k]) mix.push(ys[k]); if(gj[k]) mix.push(gj[k]); }
-    src = mix.length >= 2 ? mix : null;
+    list = NOJI.filter(function(s){
+      return (s.city === '여수' || s.city === '거제도') && nojiStatus(s).t === '가능' && s.img;
+    }).slice(0, 5);
+  } else {
+    list = NOJI_HOT.slice(0, 4);
   }
-  if(!src || !src.length) src = NOJI_HOT;
-  el.innerHTML = src.slice(0, 6).map(hotNojiCard).join('');
+  var seen = {};
+  list.forEach(function(s){ seen[s.name] = 1; });
+  homePhotoFirst(NOJI.filter(function(s){ return s.cur; }), function(s){ return s.added || ''; }).forEach(function(s){
+    if(list.length < 8 && !seen[s.name]){ seen[s.name] = 1; list.push(s); }
+  });
+  el.innerHTML = list.map(homeNojiCard).join('');
   hotCarouselInit('home-hot-noji', 'home-hot-noji-dots');
 }
 function renderHomeHotCamp(){
@@ -3566,17 +3568,40 @@ function updateBentoNoji(){
     if(el) el.textContent = p[1];
   });
 }
+function renderHomeGear(){
+  var el = document.getElementById('home-gear'); if(!el || typeof GEAR === 'undefined') return;
+  var picks = ['고스트팬텀 에어텐트 4인용 가족캠핑', '스노우피크 리빙쉘롱 Pro. 아이보리 (TP-660IV)', '코베아 필드640 대형 텐트 5인용', '아이스 프리지 50L 캠핑 냉장고'];
+  var items = [];
+  picks.forEach(function(t){
+    for(var i = 0; i < GEAR.length; i++){ if(GEAR[i].title === t){ items.push(GEAR[i]); break; } }
+  });
+  el.innerHTML = items.map(gearItem).join('');
+}
+function renderHomeKits(){
+  var el = document.getElementById('home-kits'); if(!el || typeof FOODS === 'undefined') return;
+  var list = FOODS.filter(function(f){ return f.kit && f.kit.link; })
+    .sort(function(a, b){ return (a.rank || 99) - (b.rank || 99); }).slice(0, 4);
+  el.innerHTML = list.map(function(f){
+    var k = f.kit;
+    var thumb = f.img
+      ? '<span class="kit-card-thumb"><img src="images/' + esc(f.img) + '" alt="' + esc(f.name) + '" loading="lazy" decoding="async"></span>'
+      : '<span class="kit-card-thumb" style="background:' + esc(f.bg || '#F4F6F4') + '" aria-hidden="true">' + esc(f.ico || '🍲') + '</span>';
+    var price = String(k.meta || '').split(' · ')[0].replace(/\s*\(.*$/, '').trim() || f.price || '';
+    return '<li><a class="kit-card-link" href="' + esc(k.link) + '" target="_blank" rel="noopener sponsored">'
+      + thumb
+      + '<span class="kit-card-name">' + esc(f.name) + '</span>'
+      + '<span class="kit-card-prod">' + esc(k.name) + '</span>'
+      + '<span class="kit-card-foot"><span class="kit-card-price">' + esc(price) + '</span><span class="kit-card-cta">쿠팡 →</span></span>'
+      + '</a></li>';
+  }).join('');
+}
 function renderHome(){
   var foodEl = document.getElementById('home-foods');
-  if(foodEl) foodEl.innerHTML = homePhotoFirst(FOODS, function(f){ return f.added || ''; }).slice(0, 6).map(homeFoodCard).join('');
-  var nojiEl = document.getElementById('home-noji');
-  if(nojiEl) nojiEl.innerHTML = homePhotoFirst(NOJI.filter(function(s){ return s.cur; }), function(s){ return s.added || ''; }).slice(0, 4).map(homeNojiCard).join('');
-  var campEl = document.getElementById('home-camps');
-  if(campEl) campEl.innerHTML = homePhotoFirst(CAMPS, function(c){ return c.added || c.date || ''; }).slice(0, 6).map(homeCampCard).join('');
-  var ffEl = document.getElementById('home-food-flip');
-  if(ffEl) ffEl.innerHTML = foodItem(FOOD_INDEX['감자탕'] || FOODS[0]);
+  if(foodEl) foodEl.innerHTML = homePhotoFirst(FOODS, function(f){ return f.added || ''; }).slice(0, 4).map(homeFoodCard).join('');
   renderHomeHot();
   renderHomeHotCamp();
+  renderHomeGear();
+  renderHomeKits();
   var gearCnt = PRODUCTS.filter(function(p){ return p.tags.indexOf('밀키트') === -1; }).length + GEAR.length;
   var gt = document.getElementById('gear-total');
   if(gt) gt.textContent = gearCnt;
