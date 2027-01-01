@@ -1160,7 +1160,25 @@ header.h65{background:rgba(244,245,247,.88);border-bottom:0;backdrop-filter:satu
 .hintpill{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 8px;border-radius:999px;background:#fff;color:var(--ink);font-family:inherit;font-size:10.5px;font-weight:600;letter-spacing:-.01em;border:0;cursor:pointer;box-shadow:0 1px 2px rgba(17,17,17,.05)}
 .hintpill .ic{width:12px;height:12px;stroke-width:2}
 
-/* ---------- 홈 · HOT 노지 2열 카드 ---------- */
+/* ---------- 홈 · HOT 풀와이드 슬라이드 캐러셀 (1장 + 다음 카드 peek) ---------- */
+.carousel{position:relative}
+.car-track{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  margin:0 calc(-1 * var(--pad65));padding:2px var(--pad65) 4px;scroll-padding-left:var(--pad65)}
+.car-track::-webkit-scrollbar{display:none}
+.car-slide{flex:0 0 89%;min-width:0;scroll-snap-align:start}
+.car-dots{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px}
+.car-dot{width:6px;height:6px;padding:0;border:0;border-radius:999px;background:#D5D9DE;cursor:pointer;transition:width .25s ease,background .25s ease}
+.car-dot.on{width:18px;background:var(--green)}
+.hotcard .hph{height:206px;border-radius:22px}
+.hotcard .st{top:12px;left:12px;height:26px;padding:0 10px;font-size:11.5px;font-weight:600}
+.hotcard h3{margin:10px 2px 0;font-size:19px;font-weight:700;letter-spacing:-.045em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hotcard .hmeta{margin:3px 2px 0;font-size:12.5px;font-weight:500;color:var(--sub);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hotcard .hstat{margin:8px 2px 0;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.hotcard .hstat span{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.hotcard .hstat i{display:inline-block;width:7px;height:7px;border-radius:50%}
+.hotcard .hstat .g{background:var(--c-go)} .hotcard .hstat .a{background:var(--c-warn)} .hotcard .hstat .x{background:#C9CDD4} .hotcard .hstat .r{background:var(--c-no)}
+
+/* ---------- 홈 · HOT 노지 2열 카드 (이전) ---------- */
 .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:0}
 .hcard{min-width:0}
 .hph{position:relative;display:block;width:100%;height:98px;border-radius:18px;overflow:hidden;background:#E5E7EB;border:0;padding:0;cursor:pointer}
@@ -1398,6 +1416,12 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
   .sechead h2,.sec65-head h2{font-size:19px}
   .hgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px}
   .hph{height:112px}
+  .car-track{gap:14px}
+  .car-slide{flex:0 0 89%}
+  .hotcard .hph{height:320px;border-radius:26px}
+  .hotcard h3{font-size:23px;margin-top:12px}
+  .hotcard .hmeta{font-size:13.5px}
+  .hotcard .hstat span{height:30px;padding:0 12px;font-size:12.5px}
   .flip-row65{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
   .fcard65{flex:none;max-width:none;width:auto}
   .home-cards65{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}
@@ -1510,13 +1534,28 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
         </button>
       </div>
 
-      <!-- HOT : 지금 핫한 여수·거제도 노지 -->
+      <!-- HOT : 지금 핫한 여수·거제도 노지 (풀와이드 1장 슬라이드 캐러셀) -->
       <section class="sec" id="noji-sec">
         <div class="sechead">
           <div class="left"><span class="hot">HOT</span><h2>지금 핫한 여수·거제도 노지</h2></div>
           <button class="more65" type="button" data-go="noji" data-hot-city="여수">여수 6 · 거제도 6<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
         </div>
-        <div class="hgrid" id="home-hot-noji"></div>
+        <div class="carousel" data-carousel="hot-noji">
+          <div class="car-track" id="home-hot-noji" aria-label="지금 핫한 노지 슬라이드"></div>
+          <div class="car-dots" id="home-hot-noji-dots" role="group" aria-label="핫한 노지 카드 위치"></div>
+        </div>
+      </section>
+
+      <!-- HOT : 지금 핫한 캠핑장 (풀와이드 1장 슬라이드 캐러셀) -->
+      <section class="sec" id="hot-camp-sec">
+        <div class="sechead">
+          <div class="left"><span class="hot">HOT</span><h2>지금 핫한 캠핑장</h2></div>
+          <button class="more65" type="button" data-go="camp">전체 보기 <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        </div>
+        <div class="carousel" data-carousel="hot-camp">
+          <div class="car-track" id="home-hot-camp" aria-label="지금 핫한 캠핑장 슬라이드"></div>
+          <div class="car-dots" id="home-hot-camp-dots" role="group" aria-label="핫한 캠핑장 카드 위치"></div>
+        </div>
       </section>
 
       <!-- 오늘 날씨 티커 (슬림 1줄) -->
@@ -1730,9 +1769,9 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
         <span class="filter-label">상태</span>
         <div class="chips" id="noji-status" role="group" aria-label="노지 상태 필터">
           <button class="chip active" type="button" data-status="전체" aria-pressed="true">전체</button>
-          <button class="chip" type="button" data-status="가능" aria-pressed="false">🟢 가능 <span class="cnt">151</span></button>
+          <button class="chip" type="button" data-status="가능" aria-pressed="false">🟢 가능 <span class="cnt">150</span></button>
           <button class="chip" type="button" data-status="주의" aria-pressed="false">🟠 주의 <span class="cnt">46</span></button>
-          <button class="chip" type="button" data-status="막힘" aria-pressed="false">🔴 막힘 <span class="cnt">15</span></button>
+          <button class="chip" type="button" data-status="막힘" aria-pressed="false">🔴 막힘 <span class="cnt">16</span></button>
         </div>
       </div>
       <div class="filter-row">
@@ -1951,7 +1990,7 @@ body:after{content:"";position:fixed;left:50%;bottom:0;transform:translateX(-50%
     </details>
     <div class="menu-info">
       <b>업데이트 안내 · v7.0.3 (2027.01.01)</b>
-v7.0.3 — 하단 탭을 <b>홈 · 캠핑장 · 노지 · 음식 · 장비</b> 순서로 바꾸고, 홈 화면도 <b>캠핑장·노지 섹션을 음식보다 위</b>로 올렸어요. <b>평창바위공원</b>은 최신 확인(2026-11-20) 기준 <b>막힘(차박·텐트·취사 불가)</b>으로 고치고 막힘·주의 카운트를 실제 데이터에 맞췄어요.
+v7.0.3 — 하단 탭을 <b>홈 · 캠핑장 · 노지 · 음식 · 장비</b> 순서로 바꾸고, 홈 화면도 <b>캠핑장·노지 섹션을 음식보다 위</b>로 올렸어요. <b>지금 핫한 노지 · 지금 핫한 캠핑장</b>은 한 장씩 옆으로 넘어가는 <b>풀와이드 슬라이드</b>(자동 넘김·터치 일시정지·도트)로 바꿨어요. <b>평창바위공원</b>은 최신 확인(2026-11-20) 기준 <b>막힘(차박·텐트·취사 불가)</b>으로 고치고 막힘·주의 카운트를 실제 데이터에 맞췄으며, 음식·노지 3D 카드 <b>뒷면 글씨 좌우반전</b>도 고쳤어요.
 v7.0 — 새해 첫 대형 업데이트! ① <b>B안 모던 벤토</b> 디자인으로 전면 개편하고 상단에 <b>캠핑각 로고</b>를 넣었어요. 숫자·제목은 더 얇고 시원한 타이포(Medium~SemiBold)로 다듬었습니다. ② 캠핑장 탭에 한국관광공사 <b>고캠핑 공식 데이터 3,117곳</b>을 전량 탑재(비동기 로딩·초기 30곳 더보기)하고 시도·동계 운영·애견동반·업종(일반/자동차/글램핑/카라반)·공식 사진 필터와 시·군 검색을 넣었어요. 추천 명당 54곳은 상단에 그대로 유지! ③ 노지 탭에 <b>노지지도 신규 155곳</b>을 더해 <b>213곳</b>으로 확장하고 권역(수도권·강원·충청·전라·경상·제주)·시·군·섬 칩(여수 6·거제도 6·태안 8·강릉 8·포장 6…)과 상태(가능/주의/막힘) 필터를 넣었어요. ④ 3,117곳·213곳 리스트는 <b>초기 30곳씩 렌더링 + 더보기</b>, 검색은 150ms 디바운스, 모든 사진은 지연 로딩으로 저사양 폰에서도 버벅임을 줄였어요.
     </div>
   </div>
@@ -3384,9 +3423,12 @@ function hotNojiCard(s){
   var st = nojiStatus(s);
   var stCls = st.k === 'go' ? 'ok' : (st.k === 'warn' ? 'warn' : (st.k === 'no' ? 'no' : 'unk'));
   function dot(v){ var lv = sigLevel(v); return lv === 'go' ? 'g' : (lv === 'warn' ? 'a' : (lv === 'no' ? 'r' : 'x')); }
-  return '<article class="hcard">'
+  var photo = s.img
+    ? '<img src="images/' + esc(s.img) + '" alt="' + esc(s.name) + '" loading="lazy" decoding="async">'
+    : '<span class="fc65-noimg"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>사진 준비 중</span>';
+  return '<article class="car-slide hotcard">'
     + '<button class="hph" type="button" data-home-noji="' + esc(s.name) + '" aria-label="' + esc(s.name) + ' 보기">'
-    + '<img src="images/' + esc(s.img) + '" alt="' + esc(s.name) + '" loading="lazy" decoding="async">'
+    + photo
     + '<span class="st ' + stCls + '"><i class="dot"></i>' + esc(st.t) + '</span>'
     + '</button>'
     + '<h3>' + esc(s.name) + '</h3>'
@@ -3394,16 +3436,113 @@ function hotNojiCard(s){
     + '<div class="hstat"><span>차박 <i class="' + dot(s.car) + '"></i></span><span>텐트 <i class="' + dot(s.tent) + '"></i></span><span>취사 <i class="' + dot(s.cooking) + '"></i></span></div>'
     + '</article>';
 }
+function hotCampCard(c){
+  var parts = String(c.meta || '').split(' · ');
+  var rg = String(parts[0] || '').split(' ').slice(0, 2).join(' ') || (c.group || '전국');
+  var sub = parts[1] || '';
+  if(sub.length > 16) sub = sub.slice(0, 15) + '…';
+  var badge = c.isWinter ? '<span class="st ok"><i class="dot"></i>겨울 운영</span>'
+    : (c.isNew ? '<span class="st warn"><i class="dot"></i>신규</span>'
+    : (c.isDeal ? '<span class="st warn"><i class="dot"></i>할인</span>' : ''));
+  var photo = c.img
+    ? '<img src="images/' + esc(c.img) + '" alt="' + esc(c.name) + '" loading="lazy" decoding="async">'
+    : '<span class="fc65-noimg"><svg class="ic" aria-hidden="true"><use href="#i-tent"/></svg>사진 준비 중</span>';
+  var chipList = (c.tags || []).slice(0, 2);
+  if(c.pet && chipList.length < 2) chipList.push('애견동반' + (c.pet === '소형견' ? ' · 소형견' : ''));
+  var chips = chipList.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('');
+  return '<article class="car-slide hotcard">'
+    + '<button class="hph" type="button" data-home-camp="' + esc(c.name) + '" aria-label="' + esc(c.name) + ' 보기">'
+    + photo + badge
+    + '</button>'
+    + '<h3>' + esc(c.name) + '</h3>'
+    + '<div class="hmeta">' + esc(rg) + (sub ? ' · ' + esc(sub) : '') + '</div>'
+    + '<div class="hstat">' + chips + '</div>'
+    + '</article>';
+}
+function hotCarouselInit(trackId, dotsId){
+  var track = document.getElementById(trackId), dots = document.getElementById(dotsId);
+  if(!track || !dots) return;
+  if(track.__carTimer){ clearInterval(track.__carTimer); track.__carTimer = null; }
+  var slides = Array.prototype.slice.call(track.children);
+  var n = slides.length;
+  if(!n){ dots.innerHTML = ''; return; }
+  dots.innerHTML = n > 1 ? slides.map(function(_, i){
+    return '<button type="button" class="car-dot' + (i === 0 ? ' on' : '') + '" data-slide="' + i + '" aria-label="' + (i + 1) + '번째 카드 보기"></button>';
+  }).join('') : '';
+  var dotEls = Array.prototype.slice.call(dots.querySelectorAll('.car-dot'));
+  var cur = 0, paused = false, resumeTimer = null, lockUntil = 0, raf = null;
+  function setDots(i){
+    if(i === cur && dotEls[cur] && dotEls[cur].classList.contains('on')) return;
+    cur = i;
+    dotEls.forEach(function(d, k){ d.classList.toggle('on', k === i); });
+  }
+  function padLeft(){ return parseFloat(getComputedStyle(track).paddingLeft) || 0; }
+  function nearest(){
+    var tr = track.getBoundingClientRect(), pl = padLeft(), best = 0, bd = 1e9;
+    slides.forEach(function(s, i){
+      var d = Math.abs(s.getBoundingClientRect().left - (tr.left + pl));
+      if(d < bd){ bd = d; best = i; }
+    });
+    return best;
+  }
+  function go(i, smooth){
+    var idx = ((i % n) + n) % n;
+    var target = slides[idx].offsetLeft - slides[0].offsetLeft;
+    lockUntil = Date.now() + 700;
+    cur = idx;
+    dotEls.forEach(function(d, k){ d.classList.toggle('on', k === idx); });
+    try { track.scrollTo({ left: target, behavior: (smooth === false ? 'auto' : 'smooth') }); }
+    catch(e){ track.scrollLeft = target; }
+  }
+  function pause(ms){
+    paused = true;
+    if(resumeTimer){ clearTimeout(resumeTimer); resumeTimer = null; }
+    if(ms){ resumeTimer = setTimeout(function(){ paused = false; resumeTimer = null; }, ms); }
+  }
+  function resume(){ paused = false; if(resumeTimer){ clearTimeout(resumeTimer); resumeTimer = null; } }
+  dots.onclick = function(e){
+    var b = e.target.closest('.car-dot'); if(!b) return;
+    go(parseInt(b.getAttribute('data-slide'), 10), true);
+    pause(6000);
+  };
+  track.onscroll = function(){
+    if(Date.now() < lockUntil || raf) return;
+    raf = requestAnimationFrame(function(){ raf = null; if(Date.now() >= lockUntil) setDots(nearest()); });
+  };
+  track.ontouchstart = function(){ pause(0); };
+  track.ontouchend = track.ontouchcancel = function(){ pause(4000); };
+  track.onpointerdown = function(){ pause(0); };
+  track.onpointerup = track.onpointercancel = function(){ pause(4000); };
+  track.onmouseenter = function(){ paused = true; };
+  track.onmouseleave = function(){ resume(); };
+  if(n > 1){
+    track.__carTimer = setInterval(function(){
+      if(paused || document.hidden) return;
+      var next = nearest() + 1;
+      if(next >= n) next = 0;
+      go(next, true);
+    }, 4000);
+  }
+}
 function renderHomeHot(){
   var el = document.getElementById('home-hot-noji'); if(!el) return;
   var src = null;
   if(NOJI.length > 58){
-    var ys = NOJI.filter(function(s){ return s.city === '여수' && nojiStatus(s).t === '가능'; }).slice(0, 2);
-    var gj = NOJI.filter(function(s){ return s.city === '거제도' && nojiStatus(s).t === '가능'; }).slice(0, 2);
-    src = ys.length && gj.length ? [ys[0], gj[0], ys[1], gj[1]] : null;
+    var ys = NOJI.filter(function(s){ return s.city === '여수' && nojiStatus(s).t === '가능' && s.img; }).slice(0, 3);
+    var gj = NOJI.filter(function(s){ return s.city === '거제도' && nojiStatus(s).t === '가능' && s.img; }).slice(0, 3);
+    var mix = [], mx = Math.max(ys.length, gj.length);
+    for(var k = 0; k < mx; k++){ if(ys[k]) mix.push(ys[k]); if(gj[k]) mix.push(gj[k]); }
+    src = mix.length >= 2 ? mix : null;
   }
   if(!src || !src.length) src = NOJI_HOT;
-  el.innerHTML = src.slice(0, 4).map(hotNojiCard).join('');
+  el.innerHTML = src.slice(0, 6).map(hotNojiCard).join('');
+  hotCarouselInit('home-hot-noji', 'home-hot-noji-dots');
+}
+function renderHomeHotCamp(){
+  var el = document.getElementById('home-hot-camp'); if(!el || typeof CAMPS === 'undefined') return;
+  var list = homePhotoFirst(CAMPS, function(c){ return c.added || c.date || ''; }).filter(function(c){ return c.img && !c.ph; }).slice(0, 6);
+  el.innerHTML = list.map(hotCampCard).join('');
+  hotCarouselInit('home-hot-camp', 'home-hot-camp-dots');
 }
 function updateBentoNoji(){
   if(!NOJI || !NOJI.length) return;
@@ -3421,6 +3560,10 @@ function updateBentoNoji(){
   var lg = document.getElementById('leg-g'); if(lg) lg.textContent = c.go;
   var la = document.getElementById('leg-a'); if(la) la.textContent = c.warn;
   var lr = document.getElementById('leg-r'); if(lr) lr.textContent = c.no;
+  [['가능', c.go], ['주의', c.warn], ['막힘', c.no]].forEach(function(p){
+    var el = document.querySelector('#noji-status [data-status="' + p[0] + '"] .cnt');
+    if(el) el.textContent = p[1];
+  });
 }
 function renderHome(){
   var foodEl = document.getElementById('home-foods');
@@ -3432,6 +3575,7 @@ function renderHome(){
   var ffEl = document.getElementById('home-food-flip');
   if(ffEl) ffEl.innerHTML = foodItem(FOOD_INDEX['감자탕'] || FOODS[0]);
   renderHomeHot();
+  renderHomeHotCamp();
   var gearCnt = PRODUCTS.filter(function(p){ return p.tags.indexOf('밀키트') === -1; }).length + GEAR.length;
   var gt = document.getElementById('gear-total');
   if(gt) gt.textContent = gearCnt;
